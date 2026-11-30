@@ -53,9 +53,41 @@
       font-family: Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
       font-size: 16px; line-height: 1.5; overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      padding-top: 54px;
     }
     a { color: var(--purple); }
     a:hover { color: var(--purple-2); }
+
+    /* ХЕДЕР (як на головній; логотип не клікабельний) */
+    .site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 11px 20px; background: rgba(246,242,252,.85); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border-bottom: 1px solid rgba(35,20,51,.08); }
+    .site-nav .nav-logo { display: flex; align-items: center; gap: 9px; }
+    .site-nav .nav-logo img { height: 30px; width: auto; display: block; }
+    .site-nav .nav-logo span { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 19px; letter-spacing: -.5px; color: var(--text); }
+    .nav-pill { background: var(--purple); color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 100px; font-weight: 700; font-size: 13px; line-height: 1; box-shadow: 0 0 24px rgba(126,33,213,.4); transition: transform .2s ease, box-shadow .2s ease; }
+    .nav-pill:hover { transform: translateY(-1px); box-shadow: 0 0 36px rgba(126,33,213,.6); color: #fff; }
+    @media (min-width: 880px) { .site-nav { padding: 12px 40px; } }
+
+    /* ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ (з головної) */
+    .contact-modal { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .contact-modal.open { display: flex; }
+    .contact-modal-backdrop { position: absolute; inset: 0; background: rgba(35,20,51,.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .contact-modal-card { position: relative; z-index: 1; width: 100%; max-width: 460px; background: #fff; border: 1px solid rgba(35,20,51,.1); border-radius: 24px; padding: 34px 32px; box-shadow: 0 40px 90px -20px rgba(126,33,213,.35); }
+    .contact-modal-close { position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%; background: #F4EEFC; border: 1px solid rgba(35,20,51,.1); color: var(--text); cursor: pointer; font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+    .contact-modal-close:hover { background: rgba(126,33,213,.12); }
+    .contact-modal-card h3 { font-family: 'Unbounded', sans-serif; font-size: 22px; margin-bottom: 6px; letter-spacing: -.5px; }
+    .contact-modal-card .c-sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+    .contact-field { display: block; width: 100%; margin-bottom: 12px; padding: 13px 15px; background: #fff; border: 1px solid rgba(35,20,51,.14); border-radius: 12px; color: var(--text); font-family: Manrope, sans-serif; font-size: 15px; }
+    .contact-field::placeholder { color: var(--muted); }
+    .contact-field:focus { outline: none; border-color: var(--purple); }
+    textarea.contact-field { resize: vertical; min-height: 96px; }
+    .contact-hp { position: absolute; left: -9999px; width: 0; height: 0; opacity: 0; }
+    .contact-submit { width: 100%; margin-top: 4px; padding: 14px; border: none; border-radius: 100px; background: var(--purple); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 0 30px rgba(126,33,213,.4); transition: transform .15s; }
+    .contact-submit:hover { transform: translateY(-1px); }
+    .contact-submit:disabled { opacity: .6; cursor: default; transform: none; }
+    .contact-status { font-size: 14px; margin-top: 12px; text-align: center; min-height: 18px; }
+    .contact-details { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(35,20,51,.1); font-size: 14px; color: var(--text-soft); }
+    .contact-details a { color: var(--purple); font-weight: 700; text-decoration: none; }
+    .contact-details a:hover { text-decoration: underline; }
     .grad { background: linear-gradient(120deg, #7E21D5 0%, #6D28D9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .shots::-webkit-scrollbar { display: none; }
     .press { transition: transform .12s ease, box-shadow .2s ease; }
@@ -143,21 +175,17 @@
     .sticky a { display: flex; align-items: center; justify-content: center; height: 54px; max-width: 440px; margin: 0 auto; border-radius: 16px; background: var(--purple); color: #fff; text-decoration: none; font-weight: 800; font-size: 16px; box-shadow: 0 0 32px rgba(126,33,213,.45); }
     .sticky p { margin: 8px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
 
-    /* ВЕБ (десктоп) */
+    /* ВЕБ (десктоп) — центрований герой як на мобілці, лише більший */
     @media (min-width: 880px) {
-      .hero { padding: 8px 24px 76px; }
-      .hero-in { display: grid; grid-template-columns: 1.1fr 0.9fr; grid-template-rows: auto auto auto auto; column-gap: 56px; align-items: start; text-align: left; max-width: 1080px; }
-      .hero-in > .nav { grid-column: 1; grid-row: 1; justify-content: flex-start; padding: 0 0 18px; }
-      .hero h1 { grid-column: 1; grid-row: 2; font-size: 52px; margin-bottom: 16px; }
-      .hero-sub { grid-column: 1; grid-row: 3; margin: 0 0 24px; max-width: 480px; font-size: 19px; }
-      .hero-in > div:last-child { grid-column: 1; grid-row: 4; }
-      .phone-wrap { grid-column: 2; grid-row: 1 / 5; align-self: center; justify-self: center; padding: 0; }
-      .phone { width: 280px; height: 607px; }
-      .logos { justify-content: flex-start; }
-      .logos-cap { margin: 16px 0 0; text-align: left; max-width: 460px; }
+      .hero { padding: 16px 24px 76px; }
+      .hero-in { max-width: 760px; }
+      .hero h1 { font-size: 60px; }
+      .hero-sub { font-size: 20px; max-width: 560px; }
+      .phone { width: 300px; height: 650px; }
+      .logos-cap { max-width: 540px; }
 
       .steps { padding: 64px 0; }
-      .steps h2 { font-size: 34px; }
+      .steps h2 { max-width: none; font-size: 40px; }
       .shots { padding: 0 max(24px, calc(50% - 553px)) 8px; }
 
       .reviews .rev blockquote { font-size: 22px; }
@@ -168,12 +196,18 @@
   <script defer src="https://cloud.umami.is/script.js" data-website-id="79ee62ea-0553-465a-bc94-cfca1065474e"></script>
 </head>
 <body>
+
+  <!-- ХЕДЕР -->
+  <nav class="site-nav">
+    <span class="nav-logo"><img src="/logo2.svg" alt="Ridna" /><span>Ridna</span></span>
+    <a href="#" class="nav-pill" data-contact-open data-umami-event="start_contact_open">Зв'язатись</a>
+  </nav>
+
 <div style="overflow: hidden">
 
   <!-- HERO -->
   <header class="hero">
     <div class="hero-in">
-      <nav class="nav"><span class="brand"><img src="/logo2.svg" alt="" />Ridna</span></nav>
       <h1>Твій Direct —<br><span class="grad">без хаосу</span></h1>
       <p class="hero-sub">Чати, замовлення, ТТН і оплати — в одному застосунку</p>
 
@@ -273,6 +307,96 @@
   </div>
 
 </div>
+
+<!-- ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ -->
+<div class="contact-modal" id="contactModal" aria-hidden="true">
+  <div class="contact-modal-backdrop" data-contact-close></div>
+  <div class="contact-modal-card" role="dialog" aria-modal="true" aria-label="Звʼязатись з нами">
+    <button class="contact-modal-close" data-contact-close aria-label="Закрити">×</button>
+    <h3>Звʼязатись з нами</h3>
+    <p class="c-sub">Напиши — відповімо зазвичай за пару годин.</p>
+    <form id="contactForm" novalidate>
+      <input class="contact-field" name="name" type="text" placeholder="Твоє імʼя" maxlength="100" autocomplete="name" required />
+      <input class="contact-field" name="social" type="text" placeholder="Telegram або Instagram (@нік)" maxlength="200" required />
+      <input class="contact-field" name="phone" type="tel" placeholder="Номер телефону" maxlength="30" autocomplete="tel" required />
+      <textarea class="contact-field" name="message" placeholder="Повідомлення" maxlength="2000" required></textarea>
+      <input class="contact-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="contact-submit" type="submit">Надіслати</button>
+      <div class="contact-status" id="contactStatus" aria-live="polite"></div>
+    </form>
+    <div class="contact-details">
+      Або напряму в <a href="https://t.me/ridna_crm" target="_blank" rel="noopener">Telegram @ridna_crm</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Форма зворотного зв'язку (ендпоінт спільний із головним лендингом)
+  (function () {
+    var modal = document.getElementById('contactModal');
+    var form = document.getElementById('contactForm');
+    var statusEl = document.getElementById('contactStatus');
+    if (!modal || !form) return;
+    var ENDPOINT = 'https://hydpowjmbadpjtcvwfvo.supabase.co/functions/v1/contact-form';
+
+    var open = function () { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); };
+    var close = function () { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); };
+
+    document.querySelectorAll('[data-contact-open]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); statusEl.textContent = ''; open(); });
+    });
+    modal.querySelectorAll('[data-contact-close]').forEach(function (b) { b.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('.contact-submit');
+      var social = form.social.value.trim();
+      var phone = form.phone.value.trim();
+      var _p = new URLSearchParams(location.search);
+      var _utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+        .map(function (k) { return _p.get(k) && (k + '=' + _p.get(k)); }).filter(Boolean).join(' · ');
+      var source = [
+        _utm,
+        document.referrer && ('ref: ' + document.referrer),
+        'page: ' + location.pathname + location.search
+      ].filter(Boolean).join(' | ').slice(0, 500);
+      var payload = {
+        name: form.name.value,
+        contact: [social && ('TG/IG: ' + social), phone && ('Тел: ' + phone)].filter(Boolean).join(' · '),
+        message: form.message.value, hp: form.hp.value, source: source
+      };
+      if (!form.name.value.trim() || !social || !phone || !form.message.value.trim()) {
+        statusEl.style.color = '#B5484A';
+        statusEl.textContent = 'Заповни всі поля';
+        return;
+      }
+      btn.disabled = true;
+      statusEl.style.color = 'var(--muted)';
+      statusEl.textContent = 'Надсилаємо…';
+      try {
+        var res = await fetch(ENDPOINT, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+        });
+        var j = await res.json().catch(function () { return {}; });
+        if (res.ok && j.ok) {
+          statusEl.style.color = '#16A34A';
+          statusEl.textContent = 'Готово! Ми на звʼязку';
+          form.reset();
+          setTimeout(close, 1800);
+        } else {
+          statusEl.style.color = '#B5484A';
+          statusEl.textContent = 'Не вдалось надіслати. Спробуй ще або пиши в Telegram';
+        }
+      } catch (_) {
+        statusEl.style.color = '#B5484A';
+        statusEl.textContent = 'Немає звʼязку. Спробуй ще або пиши в Telegram';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  })();
+</script>
 
 <script>
 (function () {
