@@ -142,6 +142,27 @@
     .sticky.hidden { transform: translateY(130%); }
     .sticky a { display: flex; align-items: center; justify-content: center; height: 54px; max-width: 440px; margin: 0 auto; border-radius: 16px; background: var(--purple); color: #fff; text-decoration: none; font-weight: 800; font-size: 16px; box-shadow: 0 0 32px rgba(126,33,213,.45); }
     .sticky p { margin: 8px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
+
+    /* ВЕБ (десктоп) */
+    @media (min-width: 880px) {
+      .hero { padding: 8px 24px 76px; }
+      .hero-in { display: grid; grid-template-columns: 1.1fr 0.9fr; grid-template-rows: auto auto auto auto; column-gap: 56px; align-items: start; text-align: left; max-width: 1080px; }
+      .hero-in > .nav { grid-column: 1; grid-row: 1; justify-content: flex-start; padding: 0 0 18px; }
+      .hero h1 { grid-column: 1; grid-row: 2; font-size: 52px; margin-bottom: 16px; }
+      .hero-sub { grid-column: 1; grid-row: 3; margin: 0 0 24px; max-width: 480px; font-size: 19px; }
+      .hero-in > div:last-child { grid-column: 1; grid-row: 4; }
+      .phone-wrap { grid-column: 2; grid-row: 1 / 5; align-self: center; justify-self: center; padding: 0; }
+      .phone { width: 280px; height: 607px; }
+      .logos { justify-content: flex-start; }
+      .logos-cap { margin: 16px 0 0; text-align: left; max-width: 460px; }
+
+      .steps { padding: 64px 0; }
+      .steps h2 { font-size: 34px; }
+      .shots { padding: 0 max(24px, calc(50% - 553px)) 8px; }
+
+      .reviews .rev blockquote { font-size: 22px; }
+      .final-card { max-width: 560px; padding: 52px 40px; }
+    }
   </style>
   <!-- Umami — аналітика без кукі -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="79ee62ea-0553-465a-bc94-cfca1065474e"></script>
