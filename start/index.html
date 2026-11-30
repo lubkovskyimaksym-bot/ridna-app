@@ -202,6 +202,57 @@
     .final-card h2 .accent { color: var(--purple); }
     .final-card p { color: var(--text-soft); margin-bottom: 26px; font-size: 16px; }
 
+    /* РЕЙТИНГ У ГЕРОЇ */
+    .hero-rating { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .hero-rating .stars { color: #F5A623; letter-spacing: 1px; font-size: 16px; }
+    .hero-rating b { color: var(--purple); }
+    .hero-rating .src { color: var(--muted); font-weight: 600; }
+
+    /* БУЛО → СТАЛО */
+    .ba { margin: 54px 0 0; }
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .ba-card { border-radius: 20px; padding: 22px 20px; border: 1px solid var(--border); }
+    .ba-before { background: linear-gradient(180deg, #FBF1F1, #F6E7E7); }
+    .ba-after { background: linear-gradient(135deg, #F1E7FF, #E7D6FF); border-color: rgba(126,33,213,0.18); }
+    .ba-card h3 { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 14px; }
+    .ba-before h3 { color: #B5484A; }
+    .ba-after h3 { color: var(--purple); }
+    .ba-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .ba-list li { position: relative; padding-left: 26px; font-size: 14.5px; color: var(--text-soft); line-height: 1.45; }
+    .ba-before li::before { content: '✕'; position: absolute; left: 0; top: 0; color: #C96B6D; font-weight: 800; }
+    .ba-after li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--purple); font-weight: 800; }
+
+    /* ЯК ЦЕ ПРАЦЮЄ */
+    .steps { margin: 54px 0 0; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .step { background: var(--card-grad); border: 1px solid var(--border); border-radius: 18px; padding: 22px 20px; }
+    .step-n { width: 34px; height: 34px; border-radius: 11px; background: var(--purple); color: #fff;
+      font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .step h3 { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 15.5px; margin-bottom: 5px; }
+    .step p { font-size: 14px; color: var(--text-soft); }
+
+    /* FAQ */
+    .faq { margin: 54px 0 0; }
+    .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0 18px; }
+    .faq-item summary { list-style: none; cursor: pointer; padding: 16px 0; font-weight: 700; font-size: 15.5px; color: var(--text);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; color: var(--purple); font-weight: 800; font-size: 22px; line-height: 1; flex: 0 0 auto; transition: transform .2s ease; }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item > p { padding: 0 0 16px; margin: 0; font-size: 14.5px; color: var(--text-soft); line-height: 1.55; }
+
+    /* ЛИПКА КНОПКА (моб) */
+    .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: none;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(246,242,252,0.93); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); box-shadow: 0 -8px 30px -18px rgba(126,33,213,0.5); }
+    .sticky-cta a { display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--purple); color: #fff; text-decoration: none; font-weight: 800; font-size: 16px;
+      padding: 14px 18px; border-radius: 14px; box-shadow: 0 10px 26px -12px rgba(126,33,213,0.7); }
+    .sticky-cta a svg { width: 20px; height: 20px; flex: 0 0 auto; }
+    .sticky-cta .sc-sub { display: block; text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 6px; }
+
     @media (prefers-reduced-motion: no-preference) {
       @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
       @keyframes floatA { 0%,100% { transform: translate(0,0); } 50% { transform: translate(22px,-26px); } }
@@ -236,6 +287,9 @@
       .f-card:nth-child(5) { animation-delay: .33s; }
       .f-card:nth-child(6) { animation-delay: .40s; }
       .works { animation: fadeUp .6s ease both; }
+      .ba { animation: fadeUp .6s ease both; }
+      .steps { animation: fadeUp .6s ease both; }
+      .faq { animation: fadeUp .6s ease both; }
       .final { animation: fadeUp .6s ease both; }
     }
 
@@ -245,6 +299,14 @@
       .hooks { align-items: flex-start; }
       .stores { justify-content: center; }
       .f-a { right: 2%; } .f-b { left: 2%; }
+    }
+
+    @media (max-width: 720px) { .steps-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .ba-grid { grid-template-columns: 1fr; } }
+
+    @media (max-width: 900px) {
+      .sticky-cta { display: block; }
+      body { padding-bottom: 92px; }
     }
 
     @media (max-width: 480px) {
@@ -281,6 +343,7 @@
             <span class="store-btn-text"><small>Завантажити в</small><strong>Google Play</strong></span>
           </a>
         </div>
+        <div class="hero-rating"><span class="stars">★★★★★</span><b>5,0</b>&nbsp;<span class="src">в App Store</span></div>
         <p class="trust"><b>30 днів безкоштовно</b> · без картки · iOS та Android</p>
       </div>
       <div class="hero-visual">
@@ -299,6 +362,34 @@
         </div>
         <div class="floater f-a"><span class="ok"></span>ТТН готова</div>
         <div class="floater f-b"><span class="ok"></span>Оплачено · 780 ₴</div>
+      </div>
+    </section>
+
+    <!-- БУЛО → СТАЛО -->
+    <section class="ba">
+      <div class="sec-head">
+        <h2 class="sec-h">Знайомо?</h2>
+        <p class="sec-lead">Instagram-магазин швидко перетворюється на жонглювання вкладками. Ridna збирає все в одне місце.</p>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-card ba-before">
+          <h3>Без Ridna</h3>
+          <ul class="ba-list">
+            <li>Direct, коментарі, пошта, Excel — десяток вкладок</li>
+            <li>Замовлення губляться серед повідомлень</li>
+            <li>ТТН вручну на сайті пошти, номер копіюєш у чат</li>
+            <li>«Скільки реально заробив магазин?» — невідомо</li>
+          </ul>
+        </div>
+        <div class="ba-card ba-after">
+          <h3>З Ridna</h3>
+          <ul class="ba-list">
+            <li>Усі чати й замовлення — в одному застосунку</li>
+            <li>Кожне замовлення оформлюється просто з чату</li>
+            <li>ТТН за один тап, номер клієнту — одразу в чат</li>
+            <li>Чистий прибуток видно щодня</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -335,6 +426,19 @@
         <div class="f-card"><div class="f-ico">💳</div><div><h3>Оплата карткою</h3><p>Посилання на оплату прямо в чат — Monobank або LiqPay. Статус оновлюється сам.</p></div></div>
         <div class="f-card"><div class="f-ico">🌐</div><div><h3>Свій сайт-магазин</h3><p>Інтернет-магазин за посиланням — без розробника. Замовлення падають у застосунок.</p></div></div>
         <div class="f-card"><div class="f-ico">📊</div><div><h3>Чесна аналітика</h3><p>Скільки реально заробила: виручка, прибуток, середній чек, топ клієнтів і товарів.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ЯК ЦЕ ПРАЦЮЄ -->
+    <section class="steps">
+      <div class="sec-head">
+        <h2 class="sec-h">Як це працює</h2>
+        <p class="sec-lead">Від встановлення до першого відправленого замовлення — того ж дня.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step"><div class="step-n">1</div><h3>Підключи канали</h3><p>Instagram, Facebook, Нову Пошту й оплати — за кілька тапів, без розробника.</p></div>
+        <div class="step"><div class="step-n">2</div><h3>Прийми замовлення</h3><p>Оформлюєш просто з чату — контакт і товари підставляються самі.</p></div>
+        <div class="step"><div class="step-n">3</div><h3>Відправ і отримай оплату</h3><p>ТТН і посилання на оплату летять клієнту в чат. Статус оновлюється сам.</p></div>
       </div>
     </section>
 
@@ -379,6 +483,19 @@
       <p class="rev-hint">Справжні відгуки з App Store, Threads і повідомлень користувачів</p>
     </section>
 
+    <!-- FAQ -->
+    <section class="faq">
+      <div class="sec-head">
+        <h2 class="sec-h">Часті запитання</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Чи складно перейти з Excel і нотаток?</summary><p>Ні. Клієнтів і товари переносиш поступово, а всі нові замовлення з Instagram збираються в застосунку вже з першого дня.</p></details>
+        <details class="faq-item"><summary>Чи потрібна картка, щоб спробувати?</summary><p>Ні. 30 днів усе працює безкоштовно й без обмежень, картку вводити не треба.</p></details>
+        <details class="faq-item"><summary>Чи безпечні мої дані й листування?</summary><p>Так. Доступ до акаунту лише в тебе, а твоє листування з клієнтами ми не читаємо.</p></details>
+        <details class="faq-item"><summary>Чи працює з моєю поштою та оплатами?</summary><p>Так. Нова Пошта, Укрпошта, Monobank і LiqPay підключаються прямо в застосунку — без договорів і розробника.</p></details>
+      </div>
+    </section>
+
     <!-- ФІНАЛ -->
     <section class="final">
       <div class="final-card">
@@ -397,7 +514,26 @@
       </div>
     </section>
   </main>
+
+  <!-- ЛИПКА КНОПКА (моб) -->
+  <div class="sticky-cta">
+    <a id="stickyBtn" href="https://apps.apple.com/ua/app/ridna-crm/id6782263520?l=uk" target="_blank" rel="noopener" data-umami-event="start_store_sticky" data-umami-event-place="ios">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M5 20h14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Спробувати безкоштовно</span>
+    </a>
+    <span class="sc-sub">30 днів безкоштовно · без картки</span>
+  </div>
+
   <script>
+    // Липка кнопка веде в потрібний стор
+    (function () {
+      var a = document.getElementById('stickyBtn');
+      if (a && /android/i.test(navigator.userAgent)) {
+        a.href = 'https://play.google.com/store/apps/details?id=net.ridna.app';
+        a.setAttribute('data-umami-event-place', 'android');
+      }
+    })();
+
     (function () {
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var slides = document.querySelectorAll('.phone-screen .slide');
