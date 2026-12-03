@@ -438,10 +438,12 @@
   }
   window.addEventListener('scroll', onScrollVC, { passive: true });
 
-  // --- Meta Pixel Lead по кліку на будь-яку кнопку стору (посилання не блокуємо) ---
+  // --- Meta Pixel Lead по кліку на кнопку стору — раз за візит (посилання не блокуємо) ---
+  var leadSent = false;
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-store]');
-    if (!btn || typeof fbq !== 'function') return;
+    if (!btn || leadSent || typeof fbq !== 'function') return;
+    leadSent = true;
     fbq('track', 'Lead', { content_name: 'start_page', store: btn.dataset.store }, { eventID: 'lead_' + Date.now() });
   });
 
