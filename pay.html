@@ -521,6 +521,8 @@
     .pv .seats-hint { margin-top: 8px; }
     /* До релізу 1.2.0 місця бачать лише ті, у кого команда вже є (TEAM_SALE_OPEN). */
     [data-team-only][hidden] { display: none !important; }
+    /* Додаткові сайти (№107) — до релізу застосунку бачать лише з бетою «sites» чи вже з сайтами (SITES_SALE_OPEN). */
+    [data-sites-only][hidden] { display: none !important; }
 
     .ap-row-val.muted { color: var(--muted); font-weight: 500; }
     #apChatRow { gap: 12px; }
@@ -999,6 +1001,31 @@
           <button class="pv-module-btn" id="pvTeamUp" type="button" hidden>Перейти на Pro з командою</button>
         </div>
       </div>
+      <!-- Додаткові сайти (№107): скільки місць оплачено й скільки сайтів, докупити
+           до кінця Pro. Заповнює renderSitesModule(). -->
+      <div class="pv-module" id="pvSites" hidden>
+        <div class="pv-module-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M7 20h12a2 2 0 0 0 2-2V8"/><path d="M3 8h14"/></svg>
+        </div>
+        <div class="pv-module-body">
+          <div class="pv-module-head">
+            <span class="pv-module-name">Додаткові сайти</span>
+            <span id="pvSitesState"></span>
+          </div>
+          <div class="pv-module-desc" id="pvSitesDesc"></div>
+          <p class="pv-module-warn" id="pvSitesWarn"></p>
+          <div class="pv-module-row" id="pvSitesBuy" hidden>
+            <div class="seats-step" role="group" aria-label="Скільки сайтів докупити">
+              <button type="button" class="seats-btn" data-add-site="-" aria-label="Менше сайтів">−</button>
+              <span class="seats-count" id="pvAddSiteCount" aria-live="polite">1</span>
+              <button type="button" class="seats-btn" data-add-site="+" aria-label="Більше сайтів">+</button>
+            </div>
+            <button class="pv-module-btn" id="pvSitesBtn" type="button"></button>
+          </div>
+          <p class="seats-hint" id="pvAddSiteHint"></p>
+          <button class="pv-module-btn" id="pvSitesUp" type="button" hidden>Перейти на Pro з сайтами</button>
+        </div>
+      </div>
     </div>
 
     <div class="pv-card" id="pvRenewCard">
@@ -1041,6 +1068,18 @@
         </div>
       </div>
       <p class="seats-hint" data-seat-hint></p>
+      <div class="pv-seats" id="pvSitesLine" hidden>
+        <div class="seats-main">
+          <span class="seats-title">Додаткові сайти</span>
+          <span class="addon-sub" id="pvSitesSub"></span>
+        </div>
+        <div class="seats-step" role="group" aria-label="Додаткові сайти на новий період">
+          <button type="button" class="seats-btn" data-site="-" aria-label="Менше сайтів">−</button>
+          <span class="seats-count" data-site-count aria-live="polite">0</span>
+          <button type="button" class="seats-btn" data-site="+" aria-label="Більше сайтів">+</button>
+        </div>
+      </div>
+      <p class="seats-hint" data-site-hint></p>
       <p class="pv-breakdown" id="pvBreakdown"></p>
       <p class="pm-warn" id="pvWarn"></p>
       <p class="pv-up-note" id="pvUpNote" hidden>Pro почне діяти одразу, а невикористані дні Старту зарахуємо в ціну.</p>
@@ -1174,6 +1213,18 @@
         </div>
       </div>
       <p class="seats-hint" data-seat-hint></p>
+      <div class="seats-opt" data-sites-only hidden>
+        <div class="seats-main">
+          <span class="seats-title">Додаткові сайти · <span class="addon-price" data-addon-price data-month="+399 ₴/міс за сайт" data-year="+3 828 ₴/рік за сайт">+399 ₴/міс за сайт</span></span>
+          <span class="addon-sub" data-site-sub>Окремий сайт для іншого магазину: свій бренд, посилання й набір товарів. До трьох.</span>
+        </div>
+        <div class="seats-step" role="group" aria-label="Кількість додаткових сайтів">
+          <button type="button" class="seats-btn" data-site="-" aria-label="Менше сайтів">−</button>
+          <span class="seats-count" data-site-count aria-live="polite">0</span>
+          <button type="button" class="seats-btn" data-site="+" aria-label="Більше сайтів">+</button>
+        </div>
+      </div>
+      <p class="seats-hint" data-site-hint></p>
       <p class="pc-warn" data-pc-warn></p>
       <button type="button" class="price-cta solid" data-pay-cta>Оплатити Pro</button>
       <div class="pc-until" data-pc-until></div>
@@ -1200,6 +1251,7 @@
           <tr><td>Автоплатежі Monobank і LiqPay</td><td class="no">—</td><td class="yes">✓</td></tr>
           <tr><td>Чат на сайті</td><td class="no">—</td><td>+299 ₴/міс</td></tr>
           <tr data-team-only hidden><td>Команда</td><td class="no">—</td><td>+199 ₴/міс за людину</td></tr>
+          <tr data-sites-only hidden><td>Додаткові сайти (до трьох)</td><td class="no">—</td><td>+399 ₴/міс за сайт</td></tr>
         </tbody>
       </table>
     </div>
@@ -1219,6 +1271,7 @@
         <li><strong>Pro — 799 ₴/міс</strong> або <strong>7 668 ₴/рік</strong> (економія 1 920 ₴). Безлімітні замовлення, безлімітний каталог, кілька Instagram-акаунтів, інтеграція з Monobank.</li>
         <li><strong>Чат на сайті — 299 ₴/міс</strong> або <strong>2 868 ₴/рік</strong>, доповнення до Pro. Діє до кінця оплаченого Pro. Докуповуєш посеред періоду — платиш лише за дні, що лишились, не більше року за раз.</li>
         <li data-team-only hidden><strong>Команда — 199 ₴/міс</strong> або <strong>1 910 ₴/рік</strong> за кожну людину, доповнення до Pro. З тарифом місця купуються на весь його період; докуповуєш посеред періоду — платиш лише за дні до кінця Pro, не більше року за раз.</li>
+        <li data-sites-only hidden><strong>Додаткові сайти — 399 ₴/міс</strong> або <strong>3 828 ₴/рік</strong> за кожен сайт, до трьох, доповнення до Pro. Окремий сайт зі своєю адресою, виглядом і набором товарів в одному акаунті. З тарифом місця купуються на весь його період; докуповуєш посеред періоду — платиш лише за дні до кінця Pro, не більше року за раз.</li>
       </ul>
       <p>Деталі функцій — на <a href="/#features">головній сторінці</a>.</p>
     </section>
@@ -1318,7 +1371,7 @@
   let userEmail = null;
   let tokenPayload = null;
   // Стан акаунта з quote (loadCurrentSub): тариф, його кінець, чат на сайті й команда.
-  let acct = { plan: null, periodEnd: null, chatUntil: null, chatEnabled: false, team: null };
+  let acct = { plan: null, periodEnd: null, chatUntil: null, chatEnabled: false, team: null, sites: null };
   let acctOk = false;   // quote відповів — знаємо, який тариф
   let ownerOnly = false; // зайшла людина з команди: платить лише власниця
 
@@ -1514,8 +1567,32 @@
   const seatUnit = (q, billing) => (q && q.seats && q.seats.unitUah) || SEAT_RATE[billing];
   // Скільки місць іде в рахунок із тарифом: лише з Pro і лише коли лічильник видно.
   const seatsFor = (plan) => (plan === 'pro' && teamVisible() ? seatCount : 0);
-  // Сума рахунку з місцями (q — розрахунок сервера без місць).
-  const totalWithSeats = (q, plan, billing) => q.amountUah + seatsFor(plan) * seatUnit(q, billing);
+  // ── Додаткові сайти (№107) — рішення Макса 26.11 ──────────────────────
+  // Місце — 399 ₴ за 30 днів або 3 828 ₴ за 365 днів; рання знижка −33 % —
+  // тоді й стільки, скільки на сам Pro: ставку з нею дає сервер (sites.unitUah),
+  // запасна — тут. Разом із Pro — на весь новий період, сума лінійна, як у
+  // місць команди. Мінімуму немає: менше місць, ніж сайтів, — найновіші сайти
+  // не працюватимуть (кажемо про це під лічильником). Стеля — 3.
+  // До виходу екранів сайтів у застосунку продаж бачать лише з бетою «sites»
+  // або ті, у кого сайти чи місця вже є.
+  const SITES_SALE_OPEN = false;
+  const SITES_MAX = 3;
+  const SITE_RATE = { month: 399, year: 3828 };
+  let betaSites = false;
+  let siteCount = 0;      // місця сайтів на новий період Pro (картка Pro, «Продовжити»)
+  let addSiteCount = 1;   // скільки докупити до кінця чинного Pro (картка «Додаткові сайти»)
+  const siteSlots = () => acct.sites || { used: 0, paid: 0, paidUntil: null };
+  const sitesVisible = () => SITES_SALE_OPEN || betaSites || siteSlots().used > 0 || siteSlots().paid > 0;
+  const plSites = (n) => pl(n, 'сайт', 'сайти', 'сайтів');
+  const siteUnit = (q, billing) => (q && q.sites && q.sites.unitUah) || SITE_RATE[billing];
+  const sitesFor = (plan) => (plan === 'pro' && sitesVisible() ? siteCount : 0);
+  // «1 сайт (найновіший) не працюватиме» / «2 сайти (найновіші) не працюватимуть».
+  const sitesOffText = (n) => (n === 1 ? '1 сайт (найновіший) не працюватиме' : `${n} ${plSites(n)} (найновіші) не працюватимуть`);
+
+  // Сума рахунку з місцями команди й сайтів (q — розрахунок сервера без них).
+  const totalWithSeats = (q, plan, billing) => q.amountUah
+    + seatsFor(plan) * seatUnit(q, billing)
+    + sitesFor(plan) * siteUnit(q, billing);
 
   // Пояснення під лічильником — зникає саме за кілька секунд.
   const hintTimers = new WeakMap();
@@ -1561,6 +1638,43 @@
   });
   renderSeats();
 
+  function renderSites() {
+    const s = siteSlots();
+    document.querySelectorAll('[data-site-count]').forEach((el) => { el.textContent = siteCount; });
+    document.querySelectorAll('[data-site-sub]').forEach((el) => {
+      el.textContent = s.used > 0
+        ? `Зараз сайтів ${s.used} — місце потрібне кожному, інакше він не працює. До трьох.`
+        : 'Окремий сайт для іншого магазину: свій бренд, посилання й набір товарів. До трьох.';
+    });
+    const show = sitesVisible();
+    document.querySelectorAll('[data-sites-only]').forEach((el) => { el.hidden = !show; });
+  }
+
+  // Місця сайтів на новий період: від 0 до 3. Менше, ніж сайтів, — можна, з поясненням.
+  document.querySelectorAll('[data-site]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const s = siteSlots();
+      const up = b.dataset.site === '+';
+      let hint = '';
+      if (up && siteCount >= SITES_MAX) {
+        hint = 'Максимум — 3 додаткові сайти. Потрібно більше — напиши нам у Telegram @ridna_crm';
+      } else if (!up && siteCount <= 0) {
+        hint = '0 — без додаткових сайтів';
+      } else {
+        siteCount += up ? 1 : -1;
+        if (!up && siteCount < s.used) {
+          const off = s.used - siteCount;
+          hint = `Сайтів у тебе ${s.used} — ${sitesOffText(off)}. Зайвий сайт можна видалити в застосунку`;
+        }
+      }
+      showHint(b.closest('.price-card, .pv-card').querySelector('[data-site-hint]'), hint);
+      renderSites();
+      renderSubView();
+      renderNewView();
+    });
+  });
+  renderSites();
+
   // Виклик серверної функції (quote або create — залежно від payload).
   async function callFn(payload) {
     const res = await fetch(`${SUPABASE_FN}/sub-create-invoice`, {
@@ -1605,6 +1719,8 @@
       const rows = await res.json();
       const list = Array.isArray(rows) && rows[0] ? rows[0].beta_features : null;
       betaTeam = Array.isArray(list) && list.includes('team');
+      // Додаткові сайти (№107) — до релізу застосунку лише з бетою «sites».
+      betaSites = Array.isArray(list) && list.includes('sites');
     } catch (e) { /* тихо */ }
   }
 
@@ -1626,6 +1742,8 @@
         chatEnabled: !!data.chatEnabled,
         // Команда: скільки людей і скільки місць діє зараз (етап 3).
         team: data.team || null,
+        // Додаткові сайти (№107): скільки створено й скільки місць діє зараз.
+        sites: data.siteSlots || null,
       };
       acctOk = !!data.quote;
       // Місць на новий період — скільки оплачено зараз, але не менше, ніж людей.
@@ -1633,6 +1751,11 @@
       seatCount = Math.min(SEAT_MAX, Math.max(t.paid, t.used));
       // Докупити — стільки, скільки бракує (або одне), у межах стелі.
       addCount = Math.max(1, Math.min(t.used - t.paid, SEAT_MAX - t.paid));
+      // Сайти на новий період — скільки їх уже є (і не менше оплачених): так
+      // продовження Pro не вимкне жодного. Докупити — стільки, скільки бракує.
+      const ss = siteSlots();
+      siteCount = Math.min(SITES_MAX, Math.max(ss.paid, ss.used));
+      addSiteCount = Math.max(1, Math.min(ss.used - ss.paid, SITES_MAX - ss.paid));
       renderChatRow();
       // Чат уже увімкнений чи оплачений — галочка стоїть сама: продовжуючи
       // Pro, його легко загубити, не помітивши.
@@ -1656,6 +1779,7 @@
     } catch (e) { /* тихо */ }
     await Promise.all([loadIapFlag(), loadTeamFlag()]);
     renderSeats();
+    renderSites();
     // Є тариф (Pro, «Старт», Pro через App Store) — «Твоя підписка»;
     // пробний і без підписки — вибір тарифу з точною сумою.
     proView = acctOk && (acct.plan === 'pro' || acct.plan === 'basic');
@@ -1666,6 +1790,7 @@
       renewQ = null;
       chatOnlyQ = null;
       seatsOnlyQ = null;
+      sitesOnlyQ = null;
       newQ = null;
       renderSubView();
       await loadSubQuotes();
@@ -1688,7 +1813,7 @@
     if (!wrap || !list || !userToken) return;
     try {
       const res = await fetch(
-        `${SUPABASE_REST}/subscription_invoices?select=plan,billing,kind,amount,currency,status,created_at,seats&status=in.(success,reversed)&order=created_at.desc&limit=12`,
+        `${SUPABASE_REST}/subscription_invoices?select=plan,billing,kind,amount,currency,status,created_at,seats,sites&status=in.(success,reversed)&order=created_at.desc&limit=12`,
         { headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${userToken}` } },
       );
       if (!res.ok) return;
@@ -1706,11 +1831,15 @@
         // kind: plan — тариф; plan_addon — тариф + чат на сайті; addon — лише чат;
         // seats — лише місця команди. Місця, куплені з тарифом, — у тому ж рядку.
         const seatsTxt = r.seats > 0 ? `${r.seats} ${plSeats(r.seats)}` : '';
+        // sites — місця додаткових сайтів (№107), з тарифом — у тому ж рядку.
+        const sitesTxt = r.sites > 0 ? `${r.sites} ${plSites(r.sites)}` : '';
         const main = r.kind === 'addon'
           ? 'Чат на сайті'
           : r.kind === 'seats'
             ? `Команда · ${seatsTxt}`
-            : `${PLAN_LABEL[r.plan] || r.plan} · ${r.billing === 'year' ? 'рік' : 'місяць'}${r.kind === 'plan_addon' ? ' + чат' : ''}${seatsTxt ? ` + ${seatsTxt}` : ''}`;
+            : r.kind === 'sites'
+              ? `Додаткові сайти · ${sitesTxt}`
+              : `${PLAN_LABEL[r.plan] || r.plan} · ${r.billing === 'year' ? 'рік' : 'місяць'}${r.kind === 'plan_addon' ? ' + чат' : ''}${seatsTxt ? ` + ${seatsTxt}` : ''}${sitesTxt ? ` + ${sitesTxt}` : ''}`;
         const amt = r.currency === 'USD'
           ? `$${((r.amount || 0) / 100).toFixed(2)}`
           : `${fmtUah((r.amount || 0) / 100)} ₴`;
@@ -1786,6 +1915,10 @@
       if (q.seats && q.seats.count > 0) {
         rows.push(`<div class="pm-row"><span>Місця команди · ${q.seats.count} × ${fmtUah(q.seats.unitUah)} ₴</span><span>${fmtUah(q.seats.amountUah)} ₴</span></div>`);
       }
+      // Додаткові сайти (№107) — так само: їх уже порахував сервер.
+      if (q.sites && q.sites.count > 0) {
+        rows.push(`<div class="pm-row"><span>Додаткові сайти · ${q.sites.count} × ${fmtUah(q.sites.unitUah)} ₴</span><span>${fmtUah(q.sites.amountUah)} ₴</span></div>`);
+      }
 
       note = `Підписка діятиме до ${fmtDate(q.newPeriodEnd)}`;
       if (q.action === 'upgrade') note = `Pro з сьогодні до ${fmtDate(q.newPeriodEnd)}`;
@@ -1826,6 +1959,7 @@
       const billing = selectedBilling;
       const addon = plan === 'pro' && !!(addonChat && addonChat.checked);
       const seats = seatsFor(plan);
+      const sites = sitesFor(plan);
 
       // Свій тариф продовжують у картці «Продовжити» вгорі; з «Старту» на Pro — там само.
       if (proView && !iapActive && (plan === acct.plan || isBasic())) {
@@ -1834,11 +1968,11 @@
       }
       // Пробний / без підписки: сума вже на кнопці — одразу в Monobank.
       if (newView) {
-        trackPay('pay_plan', { plan, billing, chat: addon, seats, state: acct.plan || 'none' });
-        goPay(btn, { plan, billing, addon, seats });
+        trackPay('pay_plan', { plan, billing, chat: addon, seats, sites, state: acct.plan || 'none' });
+        goPay(btn, { plan, billing, addon, seats, sites });
         return;
       }
-      trackPay('pay_plan', { plan, billing, chat: addon, seats, state: acct.plan || 'none', view: 'cards' });
+      trackPay('pay_plan', { plan, billing, chat: addon, seats, sites, state: acct.plan || 'none', view: 'cards' });
 
       // Гард «одне джерело»: активна iOS-підписка → не даємо платити на вебі
       // (інакше подвійна оплата — Apple далі авто-списує). Чат на сайті —
@@ -1854,13 +1988,13 @@
       btn.textContent = 'Рахуємо…';
 
       try {
-        const { res, data } = await callFn({ plan, billing, addon, seats, quote: true });
+        const { res, data } = await callFn({ plan, billing, addon, seats, sites, quote: true });
         if (res.status === 409 && data.error === 'downgrade_not_available') {
           alert(data.message || 'Зміна на нижчий тариф буде доступна найближчим часом. Напиши нам у Telegram @ridna_crm.');
         } else if (!res.ok || !data.quote) {
           alert(payErrorText(res, data, 'Не вдалось порахувати ціну. Спробуй ще раз або напиши нам у Telegram @ridna_crm'));
         } else {
-          openPayModal({ plan, billing, addon, seats }, data);
+          openPayModal({ plan, billing, addon, seats, sites }, data);
         }
       } catch (e) {
         console.error(e);
@@ -1881,6 +2015,7 @@
     try {
       const { res, data } = await callFn({
         plan: pendingPay.plan, billing: pendingPay.billing, addon: pendingPay.addon, seats: pendingPay.seats || 0,
+        sites: pendingPay.sites || 0,
       });
       if (!res.ok || !data.pageUrl) {
         alert(payErrorText(res, data, 'Не вдалось підготувати оплату. Спробуй ще раз або напиши нам у Telegram @ridna_crm'));
@@ -1947,6 +2082,7 @@
   let renewQ = null;       // Pro: { month: { on, off }, year: { on, off } } — quote продовження з чатом / без
   let chatOnlyQ = null;    // Pro: quote «лише чат» (підключити до кінця Pro)
   let seatsOnlyQ = null;   // Pro: quote «докупити 1 місце» до кінця Pro — ставка за місце
+  let sitesOnlyQ = null;   // Pro: quote «докупити 1 сайт» до кінця Pro — ставка за місце сайту (№107)
   let renewPlan = 'basic'; // «Старт»: що рахує картка «Продовжити» — Старт чи перехід на Pro
   const pvChatCheck = document.getElementById('pvChatCheck');
   const MONTHS_GEN = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
@@ -2014,17 +2150,23 @@
     // «Докупити місця»: ставку за одне місце до кінця Pro дає сервер, на K місць
     // сума лінійна. На стелі (19 уже оплачено) докуповувати нічого.
     const seatsGap = acct.plan === 'pro' && teamVisible() && team().paid < SEAT_MAX;
-    const [mOn, mOff, yOn, yOff, chat, seatsAdd] = await Promise.all([
+    // «Докупити сайти» (№107) — так само: ставка за одне місце до кінця Pro.
+    const sitesGap = acct.plan === 'pro' && sitesVisible() && siteSlots().paid < SITES_MAX;
+    const [mOn, mOff, yOn, yOff, chat, seatsAdd, sitesAdd] = await Promise.all([
       renew ? q('month', true) : null, renew ? q('month', false) : null,
       renew ? q('year', true) : null, renew ? q('year', false) : null,
       chatGap ? callFn({ plan: null, addon: true, quote: true }).then(({ data }) => data).catch(() => null) : null,
       seatsGap
         ? callFn({ plan: null, addSeats: 1, quote: true }).then(({ res, data }) => (res.ok && data.quote ? data : null)).catch(() => null)
         : null,
+      sitesGap
+        ? callFn({ plan: null, addSites: 1, quote: true }).then(({ res, data }) => (res.ok && data.quote ? data : null)).catch(() => null)
+        : null,
     ]);
     renewQ = { month: { on: mOn, off: mOff }, year: { on: yOn, off: yOff } };
     chatOnlyQ = chat;
     seatsOnlyQ = seatsAdd;
+    sitesOnlyQ = sitesAdd;
   }
   const subLoaded = () => (isBasic() ? !!newQ : !!renewQ);
 
@@ -2101,6 +2243,50 @@
     }
   }
 
+  // Картка «Додаткові сайти» в «Доповненнях» (№107): скільки місць оплачено й
+  // скільки сайтів, докупити до кінця Pro. На «Старті» — перехід на Pro із сайтами.
+  function renderSitesModule(basic) {
+    const box = document.getElementById('pvSites');
+    box.hidden = !sitesVisible();
+    if (box.hidden) return;
+    const s = siteSlots();
+    const lack = s.used - s.paid;
+    const state = document.getElementById('pvSitesState');
+    const desc = document.getElementById('pvSitesDesc');
+    const warn = document.getElementById('pvSitesWarn');
+    const buy = document.getElementById('pvSitesBuy');
+    const up = document.getElementById('pvSitesUp');
+    const pitch = 'Окремий сайт для іншого магазину: свій бренд, своє посилання й свій набір товарів. Замовлення й чати — в одному акаунті.';
+    if (basic) {
+      state.className = 'pv-module-price';
+      state.textContent = '399 ₴/міс за сайт';
+      desc.textContent = `${pitch} Працює тільки з тарифом Pro.`;
+      warn.textContent = '';
+      buy.hidden = true;
+      up.hidden = iapActive;
+      return;
+    }
+    up.hidden = true;
+    state.className = s.paid > 0 && lack <= 0 ? 'pv-module-on' : 'pv-module-price';
+    state.textContent = s.paid > 0 || s.used > 0 ? `Сайтів ${s.used} з ${s.paid}` : '399 ₴/міс за сайт';
+    desc.textContent = s.paid > 0 && s.paidUntil
+      ? `${s.paid} ${plSites(s.paid)} до ${fmtDay(s.paidUntil)}`
+        + (msOf(s.paidUntil) >= msOf(acct.periodEnd) - DAY_MS ? ' — разом із Pro' : '')
+        + (s.paid >= SITES_MAX ? '. Це максимум' : '')
+      : pitch;
+    warn.textContent = lack > 0
+      ? `Сайтів більше, ніж оплачених місць, — ${lack} ${plSites(lack)} ${lack === 1 ? 'не працює' : 'не працюють'}. Докупи ${lack}, і ${lack === 1 ? 'він запрацює' : 'вони запрацюють'} одразу`
+      : '';
+    // Докупити — від сьогодні до кінця Pro; ставку за місце рахує сервер.
+    const q = sitesOnlyQ && sitesOnlyQ.sites ? sitesOnlyQ.sites : null;
+    buy.hidden = !q;
+    if (q) {
+      document.getElementById('pvAddSiteCount').textContent = addSiteCount;
+      document.getElementById('pvSitesBtn').innerHTML =
+        `Докупити до ${fmtDay(q.until)} <span class="pv-nowrap">— ${fmtUah(addSiteCount * q.unitUah)} ₴</span>`;
+    }
+  }
+
   function renderSubView() {
     if (!proView) return;
     const basic = isBasic();
@@ -2156,6 +2342,8 @@
 
     // ── Доповнення: команда ──
     renderTeamModule(basic);
+    // ── Доповнення: додаткові сайти (№107) ──
+    renderSitesModule(basic);
 
     // ── Продовжити (через App Store — там, тут картки немає) ──
     document.getElementById('pvRenewCard').hidden = iap;
@@ -2180,7 +2368,7 @@
       t.querySelector('[data-pv-sum]').textContent = p ? `${fmtUah(sum)} ₴` : '—';
       // Закреслена «ціна без знижок»: помісячно за той самий строк (тариф і, якщо в рахунку, чат і місця).
       const months = t.dataset.pvBilling === 'year' ? 12 : 1;
-      const was = p ? months * (PRICES[p.plan].month + (p.on ? CHAT_MONTH_UAH : 0) + seatsFor(p.plan) * SEAT_RATE.month) : 0;
+      const was = p ? months * (PRICES[p.plan].month + (p.on ? CHAT_MONTH_UAH : 0) + seatsFor(p.plan) * SEAT_RATE.month + sitesFor(p.plan) * SITE_RATE.month) : 0;
       t.querySelector('[data-pv-was]').textContent = p && was > sum ? `${fmtUah(was)} ₴` : '';
       t.querySelector('[data-pv-until]').textContent = p ? `до ${fmtDay(p.q.newPeriodEnd)}` : '';
     });
@@ -2212,6 +2400,15 @@
       ? `У команді ${tm.used} ${plPeople(tm.used)} · ${fmtUah(unit)}\u00a0₴ за місце`
       : `На весь новий період · ${fmtUah(unit)}\u00a0₴ за місце`;
 
+    // Додаткові сайти на новий період Pro (№107): підставлено, скільки їх уже є.
+    const ss = siteSlots();
+    const sites = sitesFor(cur.plan);
+    const sUnit = siteUnit(q, selectedBilling);
+    document.getElementById('pvSitesLine').hidden = !(cur.plan === 'pro' && sitesVisible());
+    document.getElementById('pvSitesSub').textContent = ss.used > 0
+      ? `Зараз сайтів ${ss.used} · ${fmtUah(sUnit)}\u00a0₴ за сайт`
+      : `На весь новий період · ${fmtUah(sUnit)}\u00a0₴ за сайт`;
+
     // Розбивка простим текстом: тариф, знижка, залишок Старту, чат.
     const b = q.breakdown;
     const name = cur.plan === 'basic' ? 'Старт' : 'Pro';
@@ -2222,6 +2419,7 @@
     if (b.creditUah > 0) breakdown += ` · залишок Старту −${fmtUah(b.creditUah)} ₴`;
     if (on) breakdown += ` · чат на сайті ${fmtUah(withChat.addon.amountUah)} ₴`;
     if (seats > 0) breakdown += ` · ${seats} ${plSeats(seats)} команди ${fmtUah(seats * unit)} ₴`;
+    if (sites > 0) breakdown += ` · ${sites} ${plSites(sites)} ${fmtUah(sites * sUnit)} ₴`;
     // Більше року чату за раз не продаємо — Pro може тривати довше.
     if (on && msOf(withChat.addon.until) < msOf(q.newPeriodEnd) - DAY_MS) {
       breakdown += `. Чат — до ${fmtDay(withChat.addon.until)}, далі докупиш окремо`;
@@ -2242,6 +2440,12 @@
     }
     // На «Старті» команда не працює.
     if (cur.plan === 'basic' && tm.used > 0) warns.push(`Команда працює лише з Pro — ${tm.used} ${plPeople(tm.used)} без доступу`);
+    // Додаткових сайтів більше, ніж місць у продовженні, — найновіші не працюватимуть.
+    if (cur.plan === 'pro' && sitesVisible() && sites < ss.used) {
+      const off = ss.used - sites;
+      warns.push(`З ${fmtDay(q.startsAt)} ${sitesOffText(off)} — місць ${sites}, а сайтів ${ss.used}`);
+    }
+    if (cur.plan === 'basic' && ss.used > 0) warns.push(`Додаткові сайти працюють лише з Pro — ${ss.used === 1 ? '1 сайт не працюватиме' : `${ss.used} ${plSites(ss.used)} не працюватимуть`}`);
     document.getElementById('pvWarn').textContent = warns.join('. ');
 
     renew.disabled = false;
@@ -2284,6 +2488,10 @@
     }
     if (data.error === 'seats_max') return 'Разом з оплаченими виходить більше 19 місць — це максимум. Зменш кількість';
     if (data.error === 'seats_require_pro') return 'Місця команди — лише з чинним тарифом Pro';
+    // Додаткові сайти (№107).
+    if (data.siteSlots) acct.sites = data.siteSlots;
+    if (data.error === 'sites_max') return 'Разом з оплаченими виходить більше 3 додаткових сайтів — це максимум. Більше — напиши нам у Telegram @ridna_crm';
+    if (data.error === 'sites_require_pro') return 'Додаткові сайти — лише з чинним тарифом Pro';
     return fallback;
   }
 
@@ -2317,10 +2525,11 @@
     const upgrading = isBasic() && renewPlan === 'pro';
     const plan = isBasic() ? renewPlan : 'pro';
     const seats = seatsFor(plan);
+    const sites = sitesFor(plan);
     trackPay(upgrading ? 'pay_upgrade' : 'pay_renew', {
-      plan, billing: selectedBilling, chat: !!(cur && cur.on), seats,
+      plan, billing: selectedBilling, chat: !!(cur && cur.on), seats, sites,
     });
-    goPay(btn, { plan, billing: selectedBilling, addon: !!(cur && cur.on), seats });
+    goPay(btn, { plan, billing: selectedBilling, addon: !!(cur && cur.on), seats, sites });
   });
   document.getElementById('pvChatBtn').addEventListener('click', (e) => {
     if (e.currentTarget.dataset.action === 'upgrade') {
@@ -2359,6 +2568,35 @@
     trackPay('pay_team_with_pro');
     seatCount = Math.min(SEAT_MAX, Math.max(seatCount, team().used, 1));
     renderSeats();
+    focusRenew('pro');
+  });
+
+  // Скільки сайтів докупити (№107): від одного до стелі разом з оплаченими.
+  document.querySelectorAll('[data-add-site]').forEach((b) => b.addEventListener('click', () => {
+    const s = siteSlots();
+    const max = Math.max(1, SITES_MAX - s.paid);
+    const up = b.dataset.addSite === '+';
+    let hint = '';
+    if (up && addSiteCount >= max) {
+      hint = s.paid > 0 ? `Разом з оплаченими це ${SITES_MAX} — більше додаткових сайтів окремо, напиши нам у Telegram @ridna_crm` : 'Максимум — 3 додаткові сайти';
+    } else if (!up && addSiteCount <= 1) {
+      hint = 'Докупити можна від одного сайту';
+    } else {
+      addSiteCount += up ? 1 : -1;
+    }
+    showHint(document.getElementById('pvAddSiteHint'), hint);
+    renderSubView();
+  }));
+  document.getElementById('pvSitesBtn').addEventListener('click', (e) => {
+    const s = siteSlots();
+    trackPay('pay_sites_add', { sites: addSiteCount, lack: Math.max(0, s.used - s.paid), state: iapActive ? 'app_store' : 'pro' });
+    goPay(e.currentTarget, { plan: null, addSites: addSiteCount });
+  });
+  // «Старт»: перейти на Pro разом із сайтами — щонайменше один або скільки їх є.
+  document.getElementById('pvSitesUp').addEventListener('click', () => {
+    trackPay('pay_sites_with_pro');
+    siteCount = Math.min(SITES_MAX, Math.max(siteCount, siteSlots().used, 1));
+    renderSites();
     focusRenew('pro');
   });
 
