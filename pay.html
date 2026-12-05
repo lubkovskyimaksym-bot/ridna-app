@@ -2665,6 +2665,8 @@
     const notes = [];
     if (trial) notes.push('Оплатиш зараз — тариф почне діяти одразу, а пробний закінчиться.');
     if (trial && acct.chatEnabled) notes.push('Чат на сайті працює безкоштовно до кінця пробного.');
+    // №107 (05.12, Макс: «як з командами і чатом»): у пробному додаткові сайти теж безкоштовні.
+    if (trial && siteSlots().used > 0) notes.push('Додаткові сайти працюють безкоштовно до кінця пробного.');
     document.getElementById('nvNote').textContent = notes.join(' ');
 
     // ── Картки ──
