@@ -67,6 +67,8 @@
     .site-nav .nav-logo span { font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 19px; letter-spacing: -.5px; color: var(--text); }
     .nav-pill { background: var(--purple); color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 100px; font-weight: 700; font-size: 13px; line-height: 1; box-shadow: 0 0 24px rgba(126,33,213,.4); transition: transform .2s ease, box-shadow .2s ease; }
     .nav-pill:hover { transform: translateY(-1px); box-shadow: 0 0 36px rgba(126,33,213,.6); color: #fff; }
+    .nav-contact { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: var(--purple); font-weight: 700; font-size: 14px; text-decoration: none; line-height: 1; }
+    .nav-contact:hover { color: var(--purple-2); text-decoration: underline; }
     @media (min-width: 880px) { .site-nav { padding: 12px 40px; } }
 
     /* ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ (з головної) */
@@ -103,7 +105,7 @@
       50% { box-shadow: 0 10px 30px rgba(34,158,217,.45), 0 0 0 10px rgba(42,171,238,0); }
     }
     .tgfab { animation: tgPulse 2.6s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { .float, .float2, .tgfab { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .float, .float2, .tgfab { animation: none; } .tgfab { transition: none; } }
 
     /* HERO */
     .hero { padding: 0 20px 48px; background: radial-gradient(440px 380px at 50% 360px, rgba(126,33,213,.16), transparent 70%); }
@@ -113,6 +115,8 @@
     .brand img { width: 28px; height: 28px; }
     .hero h1 { font-family: Unbounded, sans-serif; font-weight: 900; font-size: 40px; line-height: 1.02; letter-spacing: -1.8px; margin: 0 0 14px; }
     .hero-sub { margin: 0 auto; max-width: 320px; color: var(--text-soft); font-size: 17px; }
+    .hero-proof { margin: 10px auto 0; max-width: 340px; font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.45; }
+    .hero-proof .star { color: #F59E0B; }
 
     .phone-wrap { position: relative; display: flex; justify-content: center; padding: 32px 0 30px; }
     .floater { position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px; background: #fff; border: 1px solid rgba(35,20,51,.08); box-shadow: 0 10px 28px rgba(126,33,213,.18); font-weight: 700; font-size: 13px; line-height: 1.1; white-space: nowrap; }
@@ -174,7 +178,8 @@
     footer a { color: var(--purple); font-weight: 600; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
-    .tgfab { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: bottom .3s ease; }
+    .tgfab { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%); display: flex; align-items: center; justify-content: center; text-decoration: none; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px); transition: opacity .3s ease, transform .3s ease, bottom .3s ease; }
+    .tgfab.show { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
 
     .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); background: rgba(246,242,252,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid rgba(35,20,51,.08); transition: transform .3s ease; }
     .sticky.hidden { transform: translateY(130%); }
@@ -206,7 +211,7 @@
   <!-- ХЕДЕР -->
   <nav class="site-nav">
     <span class="nav-logo"><img src="/logo2.svg" alt="Ridna" /><span>Ridna</span></span>
-    <a href="#" class="nav-pill" data-contact-open data-umami-event="start_contact_open">Зв'язатись</a>
+    <a href="#" class="nav-contact" data-contact-open data-umami-event="start_contact_open">Зв'язатись</a>
   </nav>
 
 <div style="overflow: hidden">
@@ -215,7 +220,9 @@
   <header class="hero">
     <div class="hero-in">
       <h1>Твій Direct —<br><span class="grad">без хаосу</span></h1>
-      <p class="hero-sub">Чати, замовлення, ТТН і оплати — в одному застосунку</p>
+      <p class="hero-sub">Для Instagram-магазинів: чати, замовлення, ТТН і оплати в одному застосунку</p>
+      <!-- Рядок-доказ. Цифри станом на 14.12.2026: App Store 5,0 (7 оцінок); 7 805 замовлень за 30 днів у базі -->
+      <p class="hero-proof"><span class="star">★</span>&nbsp;5,0&nbsp;в&nbsp;App&nbsp;Store · понад&nbsp;7&nbsp;000&nbsp;замовлень&nbsp;за&nbsp;місяць</p>
 
       <div class="phone-wrap">
         <div class="floater f-pay float"><span class="dot"></span>Оплачено · 780 ₴</div>
@@ -573,12 +580,16 @@
   // --- Липка кнопка: видно одразу, ховається біля фіналу; Telegram піднімається над нею ---
   var sticky = document.getElementById('sticky');
   var fab = document.querySelector('.tgfab');
+  var heroEl = document.querySelector('.hero');
   function onScroll() {
     var doc = document.documentElement;
     var left = doc.scrollHeight - window.scrollY - window.innerHeight;
     var hide = left < 560;
     sticky.classList.toggle('hidden', hide);
     fab.style.bottom = hide ? '16px' : '116px';
+    // Telegram з'являється лише коли прокрутили нижче блоку hero (не на першому екрані)
+    var past = heroEl ? heroEl.getBoundingClientRect().bottom < window.innerHeight * 0.5 : window.scrollY > 400;
+    fab.classList.toggle('show', past);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
