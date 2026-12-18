@@ -124,11 +124,11 @@
   .create-row .inp{flex:1;min-width:0}
   @media(max-width:520px){.create-row{flex-direction:column}.create-row .btn{width:100%}}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 18px}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:4px 0 18px}
   .stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px}
   .stat b{display:block;font-family:'Unbounded',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.5px}
   .stat span{color:var(--muted);font-size:13px}
-  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:1/-1}}
 
   .list-head{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
   .list-head h2{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:600;margin-right:auto}
@@ -242,7 +242,7 @@
       <button class="btn btn-ghost btn-sm" id="refresh" type="button">Оновити</button>
     </div>
     <div id="list" aria-live="polite"></div>
-    <p class="hint">«Відкрити» не рахуємо як перегляд. Скопійоване посилання – для ліда: його відкриття рахуємо.</p>
+    <p class="hint">«Відкрити» не рахуємо – ні сторінку, ні застосунок. Скопійоване посилання – для ліда: його відкриття рахуємо.</p>
   </section>
 </main>
 
@@ -559,6 +559,14 @@
     if (d.status === 'ready') {
       var v = d.view_count || 0;
       facts.appendChild(h('span', { text: v ? 'Відкривали ' + v + ' ' + plural(v, 'раз', 'рази', 'разів') + (d.last_viewed_at ? ' · востаннє ' + when(d.last_viewed_at) : '') : 'Ще не відкривали' }));
+      // Прототип застосунку на демо (кнопка з іконкою Ridna). Лічильник новіший за перші демо,
+      // тож нуль у старших – «не знаємо», а не «не дивились»: рядок лише коли дивились.
+      var a = d.app_open_count || 0;
+      if (a > 0) {
+        // «востаннє …» не рвемо посередині: на телефоні рядок довший за екран.
+        var last = d.app_last_opened_at ? ' · ' + ('востаннє ' + when(d.app_last_opened_at)).replace(/ /g, '\u00a0') : '';
+        facts.appendChild(h('span', { text: 'Дивились застосунок ' + a + ' ' + plural(a, 'раз', 'рази', 'разів') + last }));
+      }
       if (typeof d.store_clicks === 'number' && d.store_clicks > 0) {
         facts.appendChild(h('span', { text: 'Переходили в стор: ' + d.store_clicks }));
       }
@@ -610,12 +618,14 @@
     var today = demos.filter(function (d) { return Date.parse(d.created_at) > day1; }).length;
     var ready = shown.filter(function (d) { return d.status === 'ready'; });
     var opened = ready.filter(function (d) { return d.view_count > 0; }).length;
+    var app = ready.filter(function (d) { return d.app_open_count > 0; }).length;
     var signed = ready.filter(function (d) { return Array.isArray(d.signups) && d.signups.length; }).length;
     var stats = $('stats');
     stats.textContent = '';
     stats.hidden = !demos.length;
     stats.appendChild(stat(ready.length, plural(ready.length, 'готове демо', 'готових демо', 'готових демо')));
     stats.appendChild(stat(opened, 'відкривали'));
+    stats.appendChild(stat(app, 'дивились застосунок'));
     stats.appendChild(stat(signed, 'з реєстрацією'));
     stats.appendChild(stat(today + ' з ' + DAILY_LIMIT, 'за добу'));
 
