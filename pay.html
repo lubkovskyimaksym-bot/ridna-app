@@ -1367,6 +1367,10 @@
   const CHAT_MONTH_UAH = 299; // чат на сайті — лише для закресленої «ціни без знижок»
 
   let selectedBilling = 'month';
+  // Хто востаннє платив за рік — тому одразу «Рік» (Макс 23.12.2026). Лише
+  // раз за відкриття сторінки й лише доки людина сама не перемкнула.
+  let billingTouched = false;
+  let billingPrefDone = false;
   let userToken = null;
   let userEmail = null;
   let tokenPayload = null;
@@ -1472,6 +1476,7 @@
       const current = document.querySelector('.billing-toggle-btn.active')?.dataset.billing;
       const target = btn.dataset.billing;
       if (current === target) return;
+      billingTouched = true;
       switchBilling(target, target === 'year' ? 'left' : 'right');
     });
   });
@@ -1707,6 +1712,22 @@
     } catch (e) { /* тихо */ }
   }
 
+  // Період останньої оплати тарифу ('month' | 'year' | null). Свої рядки
+  // subscription_invoices (RLS: auth.uid() = user_id), як і історія платежів.
+  // Оплата через App Store теж тут: verify пише її рядком 'success'.
+  async function loadLastBilling() {
+    if (!userToken) return null;
+    try {
+      const res = await fetch(
+        `${SUPABASE_REST}/subscription_invoices?select=billing&status=eq.success&kind=in.(plan,plan_addon)&order=created_at.desc&limit=1`,
+        { headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${userToken}` } },
+      );
+      if (!res.ok) return null;
+      const rows = await res.json();
+      return Array.isArray(rows) && rows[0] ? rows[0].billing || null : null;
+    } catch (e) { return null; }
+  }
+
   // Бета «Команда»: до релізу 1.2.0 продаж місць бачать лише з нею (або з командою).
   async function loadTeamFlag() {
     if (!userToken || !tokenPayload || !tokenPayload.sub) return;
@@ -1777,7 +1798,11 @@
         }
       }
     } catch (e) { /* тихо */ }
-    await Promise.all([loadIapFlag(), loadTeamFlag()]);
+    const [, , lastBilling] = await Promise.all([loadIapFlag(), loadTeamFlag(), loadLastBilling()]);
+    if (!billingPrefDone && !billingTouched && lastBilling === 'year' && selectedBilling !== 'year') {
+      switchBilling('year');
+    }
+    billingPrefDone = true;
     renderSeats();
     renderSites();
     // Є тариф (Pro, «Старт», Pro через App Store) — «Твоя підписка»;
@@ -2504,6 +2529,7 @@
 
   document.querySelectorAll('[data-pv-billing]').forEach(t => t.addEventListener('click', () => {
     // Через switchBilling — щоб картки тарифів за «Змінити тариф» ішли в такт.
+    billingTouched = true;
     if (t.dataset.pvBilling !== selectedBilling) switchBilling(t.dataset.pvBilling);
   }));
   document.querySelectorAll('[data-pv-plan]').forEach(b => b.addEventListener('click', () => {
