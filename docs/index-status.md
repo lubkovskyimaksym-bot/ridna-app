@@ -1,209 +1,205 @@
-# Сторінки, які мають індексуватися
+# Індексація ridna.net і help.ridna.net
 
-Перевірено 29.10.2026 — усі 145 URL із двох sitemap: `ridna.net/sitemap.xml` і
-`help.ridna.net/sitemap.xml`.
+Перевірено 28.12.2026. Bing — по кожній сторінці: пошук точного заголовка в лапках і перевірка,
+чи є в результатах саме наша адреса. Оператор `site:` у Bing для нашого домену не працює —
+видає сторонні сайти, тому ним не користувались.
 
-**Що означає стовпчик «Відкрита».** Це технічна готовність, яку я перевірив
-сам: сторінка віддає `200`, не має `noindex`, присутня в sitemap і не закрита
-в `robots.txt`. Це НЕ означає, що вона вже в індексі Google — фактичну
-наявність показує лише Search Console (див. кінець файлу).
+Google — лише вибірка: анонімно він показує одну сторінку видачі (`site:ridna.net` ≈ 170 результатів),
+далі вимагає входу в акаунт. Повний перелік по Google — у Search Console (див. кінець).
 
-**Canonical:** `ok` — вказує сам на себе; `немає` — тег відсутній.
+**Як читати «немає» для бази знань.** Заголовки там короткі («Витрати», «Чати»), тож сторінка може
+бути в індексі, але не потрапити в першу десятку на такий запит. Для блогу заголовки довгі й
+унікальні — там результат надійний.
 
-## 1. Блог ridna.net — 47
+## Блог — 46 із 52 у Bing
 
-| Сторінка | Відкрита | HTTP | canonical |
-|---|---|---|---|
-| /blog/ | ✅ | 200 | ok |
-| /blog/baza-kliyentiv-povtorni-prodazhi/ | ✅ | 200 | ok |
-| /blog/bezpeka-pidklyuchennya-instagram/ | ✅ | 200 | ok |
-| /blog/chat-na-sajti-magazynu/ | ✅ | 200 | ok |
-| /blog/chomu-crm-nezruchni-dlya-instagram/ | ✅ | 200 | ok |
-| /blog/chy-potriben-fop-dlya-instagram/ | ✅ | 200 | ok |
-| /blog/chy-potribna-vam-crm/ | ✅ | 200 | ok |
-| /blog/chym-zaminyty-zoshyt-zamovlen/ | ✅ | 200 | ok |
-| /blog/crm-dlya-dropshypinhu/ | ✅ | 200 | ok |
-| /blog/fejkovyj-skrin-oplaty/ | ✅ | 200 | ok |
-| /blog/fiskalni-cheky-z-telefonu/ | ✅ | 200 | ok |
-| /blog/internet-magazyn-bez-saytu/ | ✅ | 200 | ok |
-| /blog/internet-magazyn-bezkoshtovno/ | ✅ | 200 | ok |
-| /blog/keycrm-chy-ridna/ | ✅ | 200 | ok |
-| /blog/kliyentka-ne-zabyraye-posylku/ | ✅ | 200 | ok |
-| /blog/naiprostisha-crm-dlya-novachka/ | ✅ | 200 | ok |
-| /blog/nakladenyi-platizh-chy-peredoplata/ | ✅ | 200 | ok |
-| /blog/navishcho-sayt-magazynu/ | ✅ | 200 | ok |
-| /blog/ne-propuskaty-povidomlennya/ | ✅ | 200 | ok |
-| /blog/ne-vstygayu-z-magazynom/ | ✅ | 200 | ok |
-| /blog/negatyvnyj-vidhuk-i-konflikt/ | ✅ | 200 | ok |
-| /blog/nemaye-zamovlen-v-instagram/ | ✅ | 200 | ok |
-| /blog/nova-poshta-zahubyla-posylku/ | ✅ | 200 | ok |
-| /blog/orhanizuvaty-robotu-samij/ | ✅ | 200 | ok |
-| /blog/potuzhna-ale-prosta-crm/ | ✅ | 200 | ok |
-| /blog/povernennya-tovaru-onlayn/ | ✅ | 200 | ok |
-| /blog/prodazh-pid-zamovlennya/ | ✅ | 200 | ok |
-| /blog/prohramy-dlya-vedennya-zamovlen/ | ✅ | 200 | ok |
-| /blog/pryymaty-oplatu-onlayn/ | ✅ | 200 | ok |
-| /blog/salesdrive-chy-ridna/ | ✅ | 200 | ok |
-| /blog/shcho-take-ttn-novoyi-poshty/ | ✅ | 200 | ok |
-| /blog/sitniks-chy-ridna/ | ✅ | 200 | ok |
-| /blog/skilky-instagram-akauntiv/ | ✅ | 200 | ok |
-| /blog/skilky-koshtuye-crm-dlya-instagram/ | ✅ | 200 | ok |
-| /blog/skilky-koshtuye-sayt-dlya-magazynu/ | ✅ | 200 | ok |
-| /blog/skilky-zarobyla-instagram-magazyn/ | ✅ | 200 | ok |
-| /blog/stvoryty-ttn-z-telefonu/ | ✅ | 200 | ok |
-| /blog/tablytsya-dlya-obliku-zamovlen/ | ✅ | 200 | ok |
-| /blog/vidstezhyty-posylku-novoyi-poshty/ | ✅ | 200 | ok |
-| /blog/yak-ne-hubyty-zamovlennya-v-direct/ | ✅ | 200 | ok |
-| /blog/yak-vesty-zamovlennya-z-instagram/ | ✅ | 200 | ok |
-| /blog/yaku-crm-obraty-dlya-instagram/ | ✅ | 200 | ok |
-| /blog/zablokuvaly-instagram-magazyn/ | ✅ | 200 | ok |
-| /blog/zamovlennya-ne-vykuplyat/ | ✅ | 200 | ok |
-| /blog/zamovlennya-z-direct-bez-vtrat/ | ✅ | 200 | ok |
-| /blog/zamovlennya-z-horoshopa/ | ✅ | 200 | ok |
-| /blog/zapustyty-internet-magazyn/ | ✅ | 200 | ok |
+| Сторінка | Bing | Примітка |
+|---|---|---|
+| /blog/dostup-dlya-pomichnytsi/ | ⏳ | опубліковано 28.12 — ще не встиг |
+| /blog/ukrposhta-dlya-magazynu/ | ⏳ | опубліковано 28.12 — ще не встиг |
+| /blog/pixel-meta-dlya-magazynu/ | ⏳ | опубліковано 28.12 — ще не встиг |
+| /blog/perekazy-na-rakhunok-fop/ | ⏳ | опубліковано 28.12 — ще не встиг |
+| /blog/telegram-dlya-magazynu/ | ⏳ | опубліковано 28.12 — ще не встиг |
+| /blog/vidkryte-api-dlya-magazynu/ | ⏳ | опубліковано 28.12 — ще не встиг |
+| /blog/chat-na-sajti-magazynu/ | ✅ | |
+| /blog/fiskalni-cheky-z-telefonu/ | ✅ | |
+| /blog/zamovlennya-z-horoshopa/ | ✅ | |
+| /blog/fejkovyj-skrin-oplaty/ | ✅ | |
+| /blog/chomu-crm-nezruchni-dlya-instagram/ | ✅ | |
+| /blog/negatyvnyj-vidhuk-i-konflikt/ | ✅ | |
+| /blog/zablokuvaly-instagram-magazyn/ | ✅ | |
+| /blog/nova-poshta-zahubyla-posylku/ | ✅ | |
+| /blog/potuzhna-ale-prosta-crm/ | ✅ | |
+| /blog/zamovlennya-ne-vykuplyat/ | ✅ | |
+| /blog/nemaye-zamovlen-v-instagram/ | ✅ | |
+| /blog/internet-magazyn-bezkoshtovno/ | ✅ | |
+| /blog/naiprostisha-crm-dlya-novachka/ | ✅ | |
+| /blog/navishcho-sayt-magazynu/ | ✅ | |
+| /blog/ne-propuskaty-povidomlennya/ | ✅ | |
+| /blog/zapustyty-internet-magazyn/ | ✅ | |
+| /blog/skilky-koshtuye-sayt-dlya-magazynu/ | ✅ | |
+| /blog/keycrm-chy-ridna/ | ✅ | |
+| /blog/sitniks-chy-ridna/ | ✅ | |
+| /blog/salesdrive-chy-ridna/ | ✅ | |
+| /blog/internet-magazyn-bez-saytu/ | ✅ | |
+| /blog/pryymaty-oplatu-onlayn/ | ✅ | |
+| /blog/baza-kliyentiv-povtorni-prodazhi/ | ✅ | |
+| /blog/kliyentka-ne-zabyraye-posylku/ | ✅ | |
+| /blog/vidstezhyty-posylku-novoyi-poshty/ | ✅ | |
+| /blog/skilky-instagram-akauntiv/ | ✅ | |
+| /blog/ne-vstygayu-z-magazynom/ | ✅ | |
+| /blog/prodazh-pid-zamovlennya/ | ✅ | |
+| /blog/crm-dlya-dropshypinhu/ | ✅ | |
+| /blog/orhanizuvaty-robotu-samij/ | ✅ | |
+| /blog/skilky-zarobyla-instagram-magazyn/ | ✅ | |
+| /blog/stvoryty-ttn-z-telefonu/ | ✅ | |
+| /blog/zamovlennya-z-direct-bez-vtrat/ | ✅ | |
+| /blog/chym-zaminyty-zoshyt-zamovlen/ | ✅ | |
+| /blog/prohramy-dlya-vedennya-zamovlen/ | ✅ | |
+| /blog/bezpeka-pidklyuchennya-instagram/ | ✅ | |
+| /blog/chy-potribna-vam-crm/ | ✅ | |
+| /blog/skilky-koshtuye-crm-dlya-instagram/ | ✅ | |
+| /blog/yaku-crm-obraty-dlya-instagram/ | ✅ | |
+| /blog/yak-vesty-zamovlennya-z-instagram/ | ✅ | |
+| /blog/povernennya-tovaru-onlayn/ | ✅ | |
+| /blog/tablytsya-dlya-obliku-zamovlen/ | ✅ | |
+| /blog/yak-ne-hubyty-zamovlennya-v-direct/ | ✅ | |
+| /blog/nakladenyi-platizh-chy-peredoplata/ | ✅ | |
+| /blog/chy-potriben-fop-dlya-instagram/ | ✅ | |
+| /blog/shcho-take-ttn-novoyi-poshty/ | ✅ | |
 
-## 2. База знань — статті — 58
+## Сторінки інтеграцій — 11 із 12 у Bing
 
-| Сторінка | Відкрита | HTTP | canonical |
-|---|---|---|---|
-| help:/a/analytics-overview | ✅ | 200 | ok |
-| help:/a/automation | ✅ | 200 | ok |
-| help:/a/billing-subscription | ✅ | 200 | ok |
-| help:/a/bulk-edit | ✅ | 200 | ok |
-| help:/a/catalog-export | ✅ | 200 | ok |
-| help:/a/categories-brands | ✅ | 200 | ok |
-| help:/a/chat-comments | ✅ | 200 | ok |
-| help:/a/chat-contact-data | ✅ | 200 | ok |
-| help:/a/chat-direct-card | ✅ | 200 | ok |
-| help:/a/chat-direct-list | ✅ | 200 | ok |
-| help:/a/chat-edit-delete | ✅ | 200 | ok |
-| help:/a/chat-first-message | ✅ | 200 | ok |
-| help:/a/chat-multi-account | ✅ | 200 | ok |
-| help:/a/chat-products | ✅ | 200 | ok |
-| help:/a/chat-save-photo | ✅ | 200 | ok |
-| help:/a/chat-site | ✅ | 200 | ok |
-| help:/a/checkbox | ✅ | 200 | ok |
-| help:/a/contact-card | ✅ | 200 | ok |
-| help:/a/contacts-list | ✅ | 200 | ok |
-| help:/a/day-overview | ✅ | 200 | ok |
-| help:/a/import-excel | ✅ | 200 | ok |
-| help:/a/import-instagram | ✅ | 200 | ok |
-| help:/a/instagram | ✅ | 200 | ok |
-| help:/a/liqpay | ✅ | 200 | ok |
-| help:/a/monobank | ✅ | 200 | ok |
-| help:/a/moy-sayt | ✅ | 200 | ok |
-| help:/a/notifications-guide | ✅ | 200 | ok |
-| help:/a/nova-poshta | ✅ | 200 | ok |
-| help:/a/order-card | ✅ | 200 | ok |
-| help:/a/order-delivery | ✅ | 200 | ok |
-| help:/a/order-exchange | ✅ | 200 | ok |
-| help:/a/order-manual-payment | ✅ | 200 | ok |
-| help:/a/order-payment | ✅ | 200 | ok |
-| help:/a/order-quick-item | ✅ | 200 | ok |
-| help:/a/order-receipt | ✅ | 200 | ok |
-| help:/a/order-share | ✅ | 200 | ok |
-| help:/a/orders-export | ✅ | 200 | ok |
-| help:/a/orders-list | ✅ | 200 | ok |
-| help:/a/plans-start-pro | ✅ | 200 | ok |
-| help:/a/pochatok | ✅ | 200 | ok |
-| help:/a/product-card | ✅ | 200 | ok |
-| help:/a/products-list | ✅ | 200 | ok |
-| help:/a/recommended-settings | ✅ | 200 | ok |
-| help:/a/registration | ✅ | 200 | ok |
-| help:/a/release-1-0-7 | ✅ | 200 | ok |
-| help:/a/release-1-1-0 | ✅ | 200 | ok |
-| help:/a/release-1-1-5 | ✅ | 200 | ok |
-| help:/a/release-2026-10-15 | ✅ | 200 | ok |
-| help:/a/release-2026-10-16 | ✅ | 200 | ok |
-| help:/a/release-2026-10-26 | ✅ | 200 | ok |
-| help:/a/release-2026-10-27 | ✅ | 200 | ok |
-| help:/a/site-orders | ✅ | 200 | ok |
-| help:/a/store-orders | ✅ | 200 | ok |
-| help:/a/store-pages | ✅ | 200 | ok |
-| help:/a/store-payment-delivery | ✅ | 200 | ok |
-| help:/a/ttn-print | ✅ | 200 | ok |
-| help:/a/ukrposhta | ✅ | 200 | ok |
-| help:/a/unsaved-changes | ✅ | 200 | ok |
+| Сторінка | Bing | Примітка |
+|---|---|---|
+| /integrations/api/ | ✅ | |
+| /integrations/checkbox/ | ✅ | |
+| /integrations/facebook/ | ✅ | |
+| /integrations/horoshop/ | ❌ | тему вже покривають стаття блогу й база знань |
+| /integrations/instagram/ | ✅ | |
+| /integrations/liqpay/ | ✅ | |
+| /integrations/monobank/ | ✅ | |
+| /integrations/nova-poshta/ | ✅ | |
+| /integrations/site-chat/ | ✅ | |
+| /integrations/telegram/ | ✅ | |
+| /integrations/ukrposhta/ | ✅ | |
+| /integrations/ | ✅ | |
 
-## 3. База знань — категорії — 14
+## База знань — 72 із 107 у Bing
 
-| Сторінка | Відкрита | HTTP | canonical |
-|---|---|---|---|
-| help:/ | ✅ | 200 | ok |
-| help:/c/analytics | ✅ | 200 | ok |
-| help:/c/billing | ✅ | 200 | ok |
-| help:/c/chats | ✅ | 200 | ok |
-| help:/c/contacts | ✅ | 200 | ok |
-| help:/c/integrations | ✅ | 200 | ok |
-| help:/c/notifications | ✅ | 200 | ok |
-| help:/c/onboarding | ✅ | 200 | ok |
-| help:/c/orders | ✅ | 200 | ok |
-| help:/c/plans | ✅ | 200 | ok |
-| help:/c/products | ✅ | 200 | ok |
-| help:/c/releases | ✅ | 200 | ok |
-| help:/c/store | ✅ | 200 | ok |
-| help:/u | ✅ | 200 | ok |
+| Сторінка | Bing | Примітка |
+|---|---|---|
+| / | ✅ |  |
+| /a/analytics-overview | ✅ | Google: є |
+| /a/automation | ✅ |  |
+| /a/billing-subscription | ✅ |  |
+| /a/bulk-edit | ✅ |  |
+| /a/catalog-export | ✅ |  |
+| /a/categories-brands | ✅ |  |
+| /a/chat-comments | ✅ | Google: є |
+| /a/chat-contact-data | ✅ |  |
+| /a/chat-direct-card | ✅ |  |
+| /a/chat-direct-list | ✅ |  |
+| /a/chat-edit-delete | ✅ |  |
+| /a/chat-first-message | ✅ |  |
+| /a/chat-multi-account | ✅ |  |
+| /a/chat-products | ✅ |  |
+| /a/chat-save-photo | ❌ | немає в першій десятці |
+| /a/chat-site | ✅ | Google: є |
+| /a/checkbox | ✅ |  |
+| /a/contact-card | ✅ |  |
+| /a/contacts-list | ✅ |  |
+| /a/day-overview | ✅ | Google: є |
+| /a/expenses | ✅ |  |
+| /a/extra-sites | ❌ | немає в першій десятці |
+| /a/import-excel | ✅ |  |
+| /a/import-instagram | ✅ |  |
+| /a/instagram | ✅ | Google: є |
+| /a/liqpay | ✅ |  |
+| /a/menu-map | ❌ | немає в першій десятці |
+| /a/messenger | ❌ | немає в першій десятці |
+| /a/meta-pixel | ❌ | немає в першій десятці |
+| /a/monobank | ✅ |  |
+| /a/moy-sayt | ❌ | немає в першій десятці · Google: є |
+| /a/notifications-guide | ❌ | немає в першій десятці · Google: є |
+| /a/nova-poshta | ✅ |  |
+| /a/open-api | ✅ |  |
+| /a/order-card | ✅ |  |
+| /a/order-delivery | ✅ |  |
+| /a/order-exchange | ✅ |  |
+| /a/order-manual-payment | ✅ |  |
+| /a/order-note-main | ❌ | немає в першій десятці |
+| /a/order-payment | ✅ |  |
+| /a/order-quick-item | ❌ | немає в першій десятці |
+| /a/order-receipt | ✅ |  |
+| /a/order-share | ✅ |  |
+| /a/order-sources | ❌ | немає в першій десятці |
+| /a/order-statuses | ✅ |  |
+| /a/orders-export | ✅ |  |
+| /a/orders-list | ✅ |  |
+| /a/plans-start-pro | ✅ |  |
+| /a/pochatok | ✅ |  |
+| /a/preorders | ❌ | немає в першій десятці |
+| /a/privatbank | ❌ | немає в першій десятці |
+| /a/product-card | ✅ |  |
+| /a/products-list | ✅ | Google: є |
+| /a/recommended-settings | ✅ | Google: є |
+| /a/registration | ✅ |  |
+| /a/release-1-0-7 | ✅ | Google: є |
+| /a/release-1-1-0 | ❌ | немає в першій десятці · Google: є |
+| /a/release-1-1-5 | ✅ |  |
+| /a/release-1-2-0 | ❌ | немає в першій десятці |
+| /a/release-1-2-1 | ❌ | немає в першій десятці |
+| /a/release-2026-10-15 | ✅ |  |
+| /a/release-2026-10-16 | ✅ |  |
+| /a/release-2026-10-26 | ✅ |  |
+| /a/release-2026-10-27 | ❌ | немає в першій десятці |
+| /a/release-2026-10-30 | ✅ |  |
+| /a/release-2026-11-27 | ❌ | немає в першій десятці |
+| /a/site-category-groups | ❌ | немає в першій десятці |
+| /a/site-orders | ✅ |  |
+| /a/store-orders | ✅ | Google: є |
+| /a/store-pages | ✅ |  |
+| /a/store-payment-delivery | ✅ |  |
+| /a/team | ✅ |  |
+| /a/telegram | ✅ |  |
+| /a/ttn-print | ✅ |  |
+| /a/ukrposhta | ✅ |  |
+| /a/unsaved-changes | ✅ |  |
+| /c/analytics | ❌ | немає в першій десятці |
+| /c/billing | ✅ |  |
+| /c/chats | ✅ | Google: є |
+| /c/contacts | ✅ | Google: є |
+| /c/integrations | ✅ | Google: є |
+| /c/notifications | ❌ | немає в першій десятці |
+| /c/onboarding | ✅ |  |
+| /c/orders | ✅ |  |
+| /c/plans | ✅ |  |
+| /c/products | ✅ |  |
+| /c/releases | ✅ |  |
+| /c/store | ❌ | немає в першій десятці |
+| /c/team | ✅ |  |
+| /u | ✅ |  |
+| /u/1.0.1 | ❌ | сторінка версії, без canonical |
+| /u/1.0.2 | ❌ | сторінка версії, без canonical |
+| /u/1.0.5 | ❌ | сторінка версії, без canonical |
+| /u/1.0.7 | ❌ | сторінка версії, без canonical |
+| /u/1.1.0 | ❌ | сторінка версії, без canonical |
+| /u/1.1.0-ota | ❌ | сторінка версії, без canonical |
+| /u/1.1.0-ota-2 | ❌ | сторінка версії, без canonical |
+| /u/1.1.5 | ❌ | сторінка версії, без canonical |
+| /u/1.1.5-ota | ❌ | сторінка версії, без canonical · Google: є |
+| /u/1.1.5-ota-14 | ❌ | сторінка версії, без canonical |
+| /u/1.1.5-ota-19 | ❌ | сторінка версії, без canonical |
+| /u/1.1.5-ota-2 | ❌ | сторінка версії, без canonical · Google: є |
+| /u/1.1.5-ota-3 | ✅ |  |
+| /u/1.1.5-ota-6 | ✅ |  |
+| /u/1.2.0 | ❌ | сторінка версії, без canonical |
+| /u/1.2.1 | ❌ | сторінка версії, без canonical |
 
-## 4. База знань — оновлення версій — 11
+## Як отримати повний перелік по Google
 
-| Сторінка | Відкрита | HTTP | canonical |
-|---|---|---|---|
-| help:/u/1.0.1 | ✅ | 200 | немає |
-| help:/u/1.0.2 | ✅ | 200 | немає |
-| help:/u/1.0.5 | ✅ | 200 | немає |
-| help:/u/1.0.7 | ✅ | 200 | немає |
-| help:/u/1.1.0 | ✅ | 200 | немає |
-| help:/u/1.1.0-ota | ✅ | 200 | немає |
-| help:/u/1.1.0-ota-2 | ✅ | 200 | немає |
-| help:/u/1.1.5 | ✅ | 200 | немає |
-| help:/u/1.1.5-ota | ✅ | 200 | немає |
-| help:/u/1.1.5-ota-2 | ✅ | 200 | немає |
-| help:/u/1.1.5-ota-3 | ✅ | 200 | немає |
-
-## 5. Сторінки інтеграцій — 10
-
-| Сторінка | Відкрита | HTTP | canonical |
-|---|---|---|---|
-| /integrations/ | ✅ | 200 | ok |
-| /integrations/checkbox/ | ✅ | 200 | ok |
-| /integrations/facebook/ | ✅ | 200 | ok |
-| /integrations/horoshop/ | ✅ | 200 | ok |
-| /integrations/instagram/ | ✅ | 200 | ok |
-| /integrations/liqpay/ | ✅ | 200 | ok |
-| /integrations/monobank/ | ✅ | 200 | ok |
-| /integrations/nova-poshta/ | ✅ | 200 | ok |
-| /integrations/site-chat/ | ✅ | 200 | ok |
-| /integrations/ukrposhta/ | ✅ | 200 | ok |
-
-## 6. Основні сторінки ridna.net — 5
-
-| Сторінка | Відкрита | HTTP | canonical |
-|---|---|---|---|
-| / | ✅ | 200 | ok |
-| /delete-account.html | ✅ | 200 | ok |
-| /privacy-policy.html | ✅ | 200 | ok |
-| /refund-policy.html | ✅ | 200 | ok |
-| /terms-of-service.html | ✅ | 200 | ok |
-
-## Підсумок
-
-- Усього сторінок у sitemap: **145**
-- Технічно відкриті для індексації: **145**
-- Закриті або недоступні: **0**
-- Без тега canonical: **11** (усі — сторінки оновлень версій `/u/` у базі знань)
-
-## Як дізнатися фактичний стан в індексі
-
-Це єдине, чого не видно ззовні. У Google Search Console:
-
-1. Властивість `ridna.net` → **Індексування → Сторінки**. Угорі два числа:
-   проіндексовано й не проіндексовано, нижче — причини з переліком URL.
-2. Те саме окремо для властивості `help.ridna.net`.
-3. У розділі **Файли Sitemap** навпроти кожного sitemap видно, скільки URL
-   виявлено.
-
-Якщо різниця між «виявлено» і «проіндексовано» велика, дивіться причини:
-«Виявлено, не проіндексовано» означає, що Google бачить сторінку, але не
-вважає пріоритетною — це лікується не повторними запитами, а зовнішніми
-згадками.
+Search Console → **Індексування → Сторінки** → **Експортувати → Google Таблиці**, окремо для
+«Проіндексовано» й «Не проіндексовано». Посилання на таблицю можна передати — її можна прочитати
+й звести з цим файлом посторінково.
 
