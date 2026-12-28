@@ -5,6 +5,7 @@
  *   node tools/blog.mjs new <slug>       створити чернетку статті (під noindex)
  *   node tools/blog.mjs publish <slug>   зняти noindex — стаття йде в індекс
  *   node tools/blog.mjs build            перегенерувати лістинг, RSS і sitemap
+ *   node tools/blog.mjs indexnow <slug>  сповістити Bing після деплою (--all — сайт, --kb — база знань)
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -279,50 +280,81 @@ function cmdBuild() {
 }
 
 // IndexNow — миттєве сповіщення Bing (а також Yandex, Seznam, Naver) про нові
-// й оновлені сторінки. Ключ лежить у корені як <KEY>.txt і має бути задеплоєний.
-// Google у протоколі не бере участі: для нього працює лише sitemap із lastmod.
+// й оновлені сторінки. Google у протоколі не бере участі: для нього працює лише
+// sitemap із lastmod.
+//
+// Ключ у кожного хоста свій: пошуковик звіряє його з файлом /<ключ>.txt у корені
+// того самого хоста, а в одному запиті можуть бути адреси лише одного хоста.
+// ridna.net — файл у корені цього репо. help.ridna.net — файл віддає воркер бази
+// знань (~/Projects/ridna/infra/cloudflare-help); він же щогодини сам пінгує
+// свіжі зміни в базі, тож --kb тут — щоб разово наздогнати все.
 //
 // ВАЖЛИВО: запускати ПІСЛЯ git push і деплою GitHub Pages — інакше пошуковик
 // прийде на сторінку, якої ще немає або яка ще під noindex.
-const INDEXNOW_KEY = '4dda1387bd4d92ae921969573591fb65';
+const INDEXNOW_KEYS = {
+  'ridna.net': '4dda1387bd4d92ae921969573591fb65',
+  'help.ridna.net': '569c1d9564fd5acfdc9e8095fef56a41',
+};
+const KB = 'https://help.ridna.net';
 
-async function cmdIndexNow(target) {
-  const all = readPosts().filter((p) => !p.draft);
-  let urls;
-  if (!target || target === '--all') {
+const sitemapLocs = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+
+async function cmdIndexNow() {
+  const args = process.argv.slice(3);
+  const flags = args.filter((a) => a.startsWith('--'));
+  const bad = flags.filter((f) => f !== '--all' && f !== '--kb');
+  if (bad.length) throw new Error(`невідомий прапорець ${bad.join(', ')} (є --all і --kb)`);
+  const items = args.filter((a) => !a.startsWith('--'));
+  const urls = [];
+
+  if (!args.length || flags.includes('--all')) {
     // беремо все з sitemap.xml — так у список потрапляють і не-блогові
     // сторінки (/integrations/ тощо), і нічого не треба дублювати руками
-    const sm = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
-    urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     const drafts = new Set(readPosts().filter((p) => p.draft).map((p) => `${SITE}/blog/${p.slug}/`));
-    urls = urls.filter((u) => !drafts.has(u));
-  } else {
-    const slugs = process.argv.slice(3).filter((s) => !s.startsWith('--'));
-    for (const s of slugs) {
-      const post = all.find((p) => p.slug === s);
-      if (!post) throw new Error(`немає опублікованої статті "${s}" (можливо, ще чернетка)`);
-    }
-    urls = [`${SITE}/blog/`, ...slugs.map((s) => `${SITE}/blog/${s}/`)];
+    urls.push(...sitemapLocs(readFileSync(join(ROOT, 'sitemap.xml'), 'utf8')).filter((u) => !drafts.has(u)));
   }
+  if (flags.includes('--kb')) {
+    // живий sitemap бази знань: воркер будує його з бази, тож у ньому рівно
+    // опубліковані статті й оновлення
+    const r = await fetch(`${KB}/sitemap.xml`);
+    if (!r.ok) throw new Error(`sitemap бази знань недоступний: HTTP ${r.status}`);
+    urls.push(...sitemapLocs(await r.text()));
+  }
+  const slugs = items.filter((a) => !/^https?:\/\//.test(a));
+  if (slugs.length) {
+    const published = new Set(readPosts().filter((p) => !p.draft).map((p) => p.slug));
+    for (const s of slugs)
+      if (!published.has(s)) throw new Error(`немає опублікованої статті "${s}" (можливо, ще чернетка)`);
+    urls.push(`${SITE}/blog/`, ...slugs.map((s) => `${SITE}/blog/${s}/`));
+  }
+  // повні адреси — наприклад, окремі статті бази знань
+  urls.push(...items.filter((a) => /^https?:\/\//.test(a)));
 
-  const keyUrl = `${SITE}/${INDEXNOW_KEY}.txt`;
+  const byHost = new Map();
+  for (const u of new Set(urls)) {
+    const host = new URL(u).host;
+    if (!INDEXNOW_KEYS[host]) throw new Error(`для ${host} немає ключа IndexNow: ${u}`);
+    if (!byHost.has(host)) byHost.set(host, []);
+    byHost.get(host).push(u);
+  }
+  for (const [host, list] of byHost) await pingIndexNow(host, list);
+}
+
+async function pingIndexNow(host, urls) {
+  const key = INDEXNOW_KEYS[host];
+  const keyUrl = `https://${host}/${key}.txt`;
   const probe = await fetch(keyUrl);
   const body = probe.ok ? (await probe.text()).trim() : '';
-  if (body !== INDEXNOW_KEY)
-    throw new Error(`файл ключа недоступний або не збігається: ${keyUrl} (HTTP ${probe.status}). Спершу запушити й дочекатись деплою.`);
+  if (body !== key)
+    throw new Error(`файл ключа недоступний або не збігається: ${keyUrl} (HTTP ${probe.status}). Спершу задеплоїти.`);
 
   const res = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({
-      host: new URL(SITE).host,
-      key: INDEXNOW_KEY,
-      keyLocation: keyUrl,
-      urlList: urls,
-    }),
+    body: JSON.stringify({ host, key, keyLocation: keyUrl, urlList: urls }),
   });
 
-  console.log(`IndexNow → HTTP ${res.status} (${res.status === 200 || res.status === 202 ? 'прийнято' : 'перевір відповідь'})`);
+  console.log(`IndexNow ${host} → HTTP ${res.status} (${res.status === 200 || res.status === 202 ? 'прийнято' : 'перевір відповідь'})`);
   console.log(`  надіслано URL: ${urls.length}`);
   for (const u of urls.slice(0, 8)) console.log(`    ${u}`);
   if (urls.length > 8) console.log(`    … і ще ${urls.length - 8}`);
@@ -334,8 +366,8 @@ try {
   else if (cmd === 'publish') cmdPublish(arg);
   else if (cmd === 'date') cmdDate(arg, arg2);
   else if (cmd === 'build') cmdBuild();
-  else if (cmd === 'indexnow') await cmdIndexNow(arg);
-  else console.log('Команди:\n  node tools/blog.mjs new <slug>\n  node tools/blog.mjs publish <slug>\n  node tools/blog.mjs date <slug> <РРРР-ММ-ДД>\n  node tools/blog.mjs build\n  node tools/blog.mjs indexnow <slug>... | --all   (після деплою)');
+  else if (cmd === 'indexnow') await cmdIndexNow();
+  else console.log('Команди:\n  node tools/blog.mjs new <slug>\n  node tools/blog.mjs publish <slug>\n  node tools/blog.mjs date <slug> <РРРР-ММ-ДД>\n  node tools/blog.mjs build\n  node tools/blog.mjs indexnow <slug>... | <URL>... | --all | --kb   (після деплою)');
 } catch (e) {
   console.error(`✗ ${e.message}`);
   process.exit(1);
