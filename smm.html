@@ -831,13 +831,16 @@
     }
     var th = channels.threads || {}, ig = channels.instagram || {};
     var live = th.connected && !th.expired;
+    // Статистика (перегляди, лайки…) — з 29.12: старе підключення її не читає, доки не перепідключити.
+    var noStats = live && th.insights === false;
     var connect = null;
     if (th.app) {
-      connect = h('button', { cls: 'btn btn-sm ' + (live ? 'btn-ghost' : 'btn-primary'), type: 'button', text: live ? 'Перепідключити' : 'Підключити Threads' });
+      connect = h('button', { cls: 'btn btn-sm ' + (live && !noStats ? 'btn-ghost' : 'btn-primary'), type: 'button', text: live ? 'Перепідключити' : 'Підключити Threads' });
       connect.addEventListener('click', function () { connectThreads(connect); });
     }
     box.appendChild(!th.app ? chRow('Threads', 'old', 'Не налаштовано', 'Ключів застосунку Threads ще нема на сервері')
-      : live ? chRow('Threads', 'ok', 'Рахуємо', (th.account ? '@' + th.account : 'Акаунт підключено') + (th.expires_at ? ' · доступ до ' + day(th.expires_at) : ''), connect)
+      : live ? chRow('Threads', 'ok', 'Рахуємо', (th.account ? '@' + th.account : 'Акаунт підключено') + (th.expires_at ? ' · доступ до ' + day(th.expires_at) : '')
+          + (noStats ? '. Статистика не підключена – натисни «Перепідключити»' : ''), connect)
       : th.connected ? chRow('Threads', 'bad', 'Доступ закінчився', 'Підключи знову – інакше пости й коментарі не рахуються', connect)
       : chRow('Threads', 'wait', 'Не підключено', 'Підключи акаунт Ridna в Threads – так рахуватимемо пости й коментарі', connect));
     box.appendChild(ig.configured ? chRow('Instagram', 'ok', 'Рахуємо', 'Пости, каруселі й рілси акаунта Ridna. Сторіз – ні')
@@ -870,7 +873,8 @@
     if (r.status === 401) { sessionGone('Сесія закінчилась. Увійди знову'); return; }
     if (r.status === 403) { sessionGone('Цей акаунт більше не має доступу до кабінету'); return; }
     var e = r.json && r.json.error;
-    if (r.status === 200) toast('Підключено', 'Threads' + (r.json.account ? ' @' + r.json.account : ''));
+    if (r.status === 200) toast('Підключено', 'Threads' + (r.json.account ? ' @' + r.json.account : '')
+      + (r.json.insights === false ? ' – пости й коментарі рахуємо, статистика не підключилась' : ''));
     else toast(e === 'bad_state' ? 'Посилання застаріло. Натисни «Підключити Threads» ще раз'
       : e === 'bad_code' || e === 'code_rejected' ? 'Threads не прийняв код. Підключи ще раз'
       : e === 'not_configured' ? 'Threads ще не налаштований на сервері'
